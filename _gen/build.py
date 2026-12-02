@@ -146,7 +146,7 @@ def alt(dil):
 FIYAT_JS = '''<script>(function(){var B=new Date('2026-12-10T23:59:59+03:00').getTime();function g(){var k=B-Date.now();document.querySelectorAll('.geri').forEach(function(e){if(k<=0){e.textContent='';return}var d=Math.floor(k/864e5),h=Math.floor(k%864e5/36e5),m=Math.floor(k%36e5/6e4);e.textContent=e.getAttribute('data-dil')==='en'?('ends in '+(d?d+'d ':'')+h+'h '+m+'m'):('bitmesine '+(d?d+' gün ':'')+h+' sa '+m+' dk')})}g();setInterval(g,30000)})();</script><script>(function(){var d=new Date();if(d>=new Date('2026-12-11T00:00:00+03:00')){document.querySelectorAll('.pr').forEach(function(e){e.textContent='790 TL'});document.querySelectorAll('.hept').forEach(function(e){e.textContent='3.160 TL'});document.documentElement.classList.add('fiyat-son');document.querySelectorAll('.prn').forEach(function(e){e.remove()})}})();</script>'''
 
 def son(dil, sepet=False):
-    s = '<script src="/sepet.js?v=11" defer></script>' if sepet else ''
+    s = '<script src="/sepet.js?v=13" defer></script>' if sepet else ''
     return alt(dil) + FIYAT_JS + s + '\n</body>\n</html>\n'
 
 # ---------- şehir sayfası ----------
@@ -490,11 +490,10 @@ def magaza():
     marti = (kart('marti56', 'dijital/m56-0.webp', 'Merak Defteri · 5–6 yaş', 'Martı ile oyunlar, sesli balonlar, boyama ve çıkartmalar.', '199 TL', 'fy', '/dijital/') +
              kart('marti78', 'dijital/merak-0.webp', 'Merak Defteri · 7–8 yaş', 'Merak soruları, görevler, boyama ve çıkartmalar.', '199 TL', 'fy', '/dijital/') +
              kart('marti910', 'dijital/m910-0.webp', 'Merak Defteri · 9–10 yaş', 'Daha uzun görevler, bulmacalar ve keşif kartları.', '249 TL', 'fy', '/dijital/'))
-    gov = f'''<p class="lede" style="font-size:19px;color:#4A3A31;margin:0">Defterini seç, sepete ekle, Shopier'de tek ödemeyle al. Kodun ödemeden hemen sonra ekranda ve e-postanda; <a href="/nasil-alinir/">nasıl alınır?</a></p>
+    gov = f'''<p class="lede" style="font-size:17px;color:#4A3A31;margin:0">Sepete ekle, Shopier'de öde; kodun hemen gelir. <a href="/nasil-alinir/">Nasıl alınır?</a></p>
 <nav class="chips" aria-label="Bölümler"><a href="#sehir">Şehir defterleri</a><a href="#marti">Martı · Çocuk</a></nav>
 <h2 id="sehir">Şehir defterleri <small style="font:500 15px/1 var(--sans);color:var(--mut)">· Türkçe + İngilizce · telefonda uygulama gibi</small></h2>
-<div class="hep"><button class="btn ghost" type="button" data-ugs-hep="sinop,amasra,kapadokya,safranbolu">4 şehir defterini birlikte seç</button><small>4 ayrı defter · toplam <span class="hept">1.560 TL</span></small></div>
-<div class="shopgrid">{sehir}</div><p class="note prn" style="margin-top:10px">Şehir defterlerinde tanışma fiyatı; 11 Aralık'tan itibaren 790 TL.</p>
+<div class="shopgrid">{sehir}</div><div class="hep"><button class="btn ghost" type="button" data-ugs-hep="sinop,amasra,kapadokya,safranbolu">4 şehir defterini birlikte seç</button><small>4 ayrı defter · toplam <span class="hept">1.560 TL</span></small></div><p class="note prn" style="margin-top:10px">Şehir defterlerinde tanışma fiyatı; 11 Aralık'tan itibaren 790 TL.</p>
 <h2 id="marti">Uğrak Çocuk · Martı'nın Defterleri <small style="font:500 15px/1 var(--sans);color:var(--mut)">· Türkçe</small></h2>
 <div class="shopgrid">{marti}</div>
 <h3 style="margin:30px 0 8px;font:500 22px/1.2 var(--serif,serif)">Yazdırılabilir PDF defterler</h3><div style="border:2px dashed #5E2318;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.5;color:#3a2d25"><b style="color:#5E2318">Bunlar ayrı satın alınır.</b> PDF defterler kodla açılan dijital defterlerden (şehir defterleri ve Merak Defterleri) farklıdır: sepete eklenmez, Shopier'de ayrı ödenir ve en geç 1 iş günü içinde e-postana gelir. A4 kâğıda yazdırılıp kalemle doldurulur; tıklanan, açılan bir şey yoktur. Her sayfada adın soyadın ve sipariş numaran yarı saydam filigran olarak yer alır.</div>
@@ -503,7 +502,7 @@ def magaza():
     sabit('tr', 'magaza/index.html', 'en/index.html', '/magaza/', 'Mağaza: Dijital şehir defterleri ve çocuk defterleri · Uğrak',
           'Sinop, Amasra, Kapadokya ve Safranbolu dijital şehir defterleri ile Martı çocuk defterleri. Sepete ekle, Shopier ile tek ödeme, kod hemen.',
           'Mağaza', gov, None, genis=True)
-    p = os.path.join(KOK, 'magaza/index.html'); h = open(p).read().replace(FIYAT_JS, FIYAT_JS + '<script src="/sepet.js?v=11" defer></script>', 1); open(p, 'w').write(h)
+    p = os.path.join(KOK, 'magaza/index.html'); h = open(p).read().replace(FIYAT_JS, FIYAT_JS + '<script src="/sepet.js?v=13" defer></script>', 1); open(p, 'w').write(h)
 
 # ---------- sitemap / robots ----------
 def sitemap():

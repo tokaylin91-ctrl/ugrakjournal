@@ -4,3 +4,5 @@ function f(a){var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(mailto|t
 function t(){var L=document.querySelectorAll('a[href]');for(var i=0;i<L.length;i++)f(L[i])}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',t);else t();
 new MutationObserver(function(){t()}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();
+/* deneme bağlantısına tıklama sayacı (çerezsiz, kişisel veri yok) */
+(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;try{var u=new URL(a.href);if(!/^(sinop|amasra|kapadokya|safranbolu)\.ugrakjournal\.com$/.test(u.hostname)||!/^\/dene\/?$/.test(u.pathname))return;navigator.sendBeacon('https://'+u.hostname+'/api/dene/olay',JSON.stringify({o:'dene-tikla',k:(u.searchParams.get('k')||'').toLowerCase()}))}catch(x){}},true)})();

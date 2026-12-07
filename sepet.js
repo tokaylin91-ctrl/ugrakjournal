@@ -1,3 +1,5 @@
+/* ug-denemuhur: denemede kazanılan mühür satın almaya taşınır */
+var DM=function(){var v='';try{var q=new URLSearchParams(location.search).get('dm');if(q&&/^(sinop|kapadokya|amasra|safranbolu)\.\d{1,3}\.\d{8}$/.test(q)){localStorage.setItem('ug_dm',q);v=q}else v=localStorage.getItem('ug_dm')||''}catch(e){}return v};DM();
 /* Uğrak sepeti (site tarafı): "Sepete ekle" + alt çubuk + onay kartı → doğrudan Shopier ödemesi. 26 Kas 2026 */
 (function(){
 var ODEME='https://odeme.ugrakjournal.com/';
@@ -62,9 +64,9 @@ ort.querySelector('.ode').addEventListener('click',function(){olay('shopier-geci
  var m=ort.querySelector('.m'),b=this;
  if(!document.getElementById('ugs-c1').checked||!document.getElementById('ugs-c2').checked){m.textContent='Devam etmek için iki kutuyu da işaretle.';return}
  b.disabled=true;b.textContent='Shopier açılıyor…';
- fetch(ODEME+'api/sepet/baslat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k:(new URLSearchParams(location.search).get('k')||''),u:S,adet:S.length===1?adet(S[0]):1,c1:true,c2:true,v:'2026-11-27'})}).then(function(r){return r.json()}).then(function(r){
+ fetch(ODEME+'api/sepet/baslat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k:(new URLSearchParams(location.search).get('k')||''),dm:DM(),u:S,adet:S.length===1?adet(S[0]):1,c1:true,c2:true,v:'2026-11-27'})}).then(function(r){return r.json()}).then(function(r){
   if(!r||!r.ok||!r.url)throw new Error(r&&r.err||'hata');
-  var nA=r.adet||1,url=r.url,kA=S[0];S=[];Q={};kaydet();try{localStorage.setItem('ug_son',JSON.stringify({t:r.t,z:Date.now()}))}catch(x){}
+  var nA=r.adet||1,url=r.url,kA=S[0];S=[];Q={};kaydet();try{localStorage.setItem('ug_son',JSON.stringify({t:r.t,z:Date.now()}))}catch(x){}try{localStorage.removeItem('ug_dm')}catch(x){}
   if(nA>1&&!/products=/.test(url)){var kr=ort.querySelector('.ugs-kart');kr.innerHTML='<button class="x" type="button" aria-label="Kapat">×</button><h3>Son bir adım: adedi kontrol et</h3><p class="adim2">Shopier sayfasında <b>Adet</b> kutusunda şu sayı yazmalı:</p><span class="buyuk">'+nA+'</span><p class="adim2">'+esc(AD2[kA]||'')+' · '+nA+' × '+tl(F[kA])+' = <b>'+tl(F[kA]*nA)+'</b></p><p class="adim2">Adet hazır gelir; ödemeden önce adedi ve toplamı kontrol et, sonra <b>Hemen al</b>\'a dokun. Adet 1 olursa yalnız 1 kod oluşur.</p><a class="ode" href="'+url+'" style="text-decoration:none">Shopier\'e geç · Adet '+nA+' →</a><p class="not">Ödemeden sonra ugrakjournal.com/kod adresine dön; '+nA+' kodun ve hediye kartların orada.</p>';kr.querySelector('.x').onclick=function(){location.reload()};ciz(false);return}
   location.href=url;
  }).catch(function(x){b.disabled=false;b.textContent='Shopier\'de öde →';m.textContent=String(x&&x.message)==='kapali'?'Sepet şu an kapalı; birazdan tekrar dene.':'Bir sorun oldu, tekrar dene. Sürerse satis@ugrakjournal.com'})});

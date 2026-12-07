@@ -243,6 +243,12 @@ def sehir_sayfasi(c, dil):
            f'<p class="note">{T("Gravürler yapay zekâ araçlarıyla üretilip tarafımızdan seçilip düzenlenir; anlatıcı sesi yapay zekâ sesidir. ", "Illustrations are created with AI tools and edited by us; the narrator\'s voice is AI-generated. ")}<a href="{"/hakkimizda/#yapay-zeka" if dil=="tr" else "/en/about/#ai"}">{T("Ayrıntı","Details")}</a></p>'
            '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in cta_li) + f'</ul><p class="note" style="margin-top:14px">{E(not_)}</p></div>'
            f'<div class="acts"><div class="price">{fiyat}</div>{satin}{ikinci}</div></section>')
+    psuf = '' if dil == 'tr' else '-en'
+    poster = (f'<section class="poster-ornek" id="poster"><figure><img src="/sehirler/img/{c}-poster{psuf}.webp" width="840" height="1188" loading="lazy" alt="{E(T(f"Örnek {ad} yolculuk posteri: mühürler, fotoğraflar ve el yazısı notlar", f"Sample {ad} journey poster: stamps, photos and handwritten notes"))}"><figcaption>{T("Örnek poster","Sample poster")}</figcaption></figure>'
+              f'<div><span class="eyebrow">{T("Yolculuğun sonunda","At the end of your trip")}</span><h2>{T("Gezin, duvarına asılacak bir postere dönüşür","Your trip becomes a poster for your wall")}</h2>'
+              f'<p>{T("Defterde topladığın mühürler, çektiğin fotoğraflar ve yazdığın notlar tek dokunuşla bir postere dönüşür. Çıktısını alıp çerçeveletebilir, istersen telefon arka planı ya da paylaşım kartı yapabilirsin.","The stamps you collect, the photos you take and the notes you write become a poster in one tap. Print and frame it, or turn it into a phone wallpaper or a card to share.")}</p>'
+              '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in (["Her mühür, durağın kendi gravürüyle ve ziyaret tarihinle oluşturulur.", "Yazı karakterini sen seçersin; fotoğraf, not ve durakları tek tek çıkarabilirsin", "A4 ya da A3, baskıya hazır PDF (300 dpi)"] if dil == 'tr' else ["Each stamp is made from the stop's own engraving and the date of your visit.", "Pick the lettering; leave out any photo, note or stop", "A4 or A3, print-ready PDF (300 dpi)"])) + '</ul>'
+              f'<p class="note">{T("Görsel örnektir; senin posterin kendi mühürlerin, fotoğrafların ve notlarınla oluşur.","This is a sample; yours is made from your own stamps, photos and notes.")}</p></div></section>')
     ana_y = '/' if dil == 'tr' else '/en/'
     liste_y = '/sehirler/' if dil == 'tr' else '/en/#guides'
     hizli = (f'<div class="quick"><span class="tbadge prn">Tanışma fiyatı</span><span class="pr">390 TL</span><button class="btn" type="button" data-ugs="{c}">{ad} defterini sepete ekle</button><a class="btn ghost" href="#defter">İçinde ne var?</a></div>' if dil == 'tr'
@@ -274,6 +280,7 @@ def sehir_sayfasi(c, dil):
 </div>
 {ilgili(c, dil)}
 {cta}
+{poster}
 </div></main>
 '''
     karsi_url = '/' + karsi.replace('index.html', '')

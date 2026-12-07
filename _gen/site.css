@@ -143,3 +143,8 @@ footer{background:var(--deri2);color:#EAD3BD;padding:48px 0 calc(40px + env(safe
 .fiyat-son .prod .pr::after{content:none}
 .geri{font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;white-space:nowrap}
 .tstrip .ts2{display:block;font:500 13px/1.4 var(--sans);opacity:.95;margin-top:4px}
+.poster-ornek{margin-top:40px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center}
+.poster-ornek figure{margin:0;position:relative}.poster-ornek img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 10px 30px rgba(60,30,15,.22)}
+.poster-ornek figcaption{position:absolute;top:10px;left:10px;font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;background:var(--deri);color:#F3E6CF;padding:5px 8px;border-radius:3px}
+.poster-ornek h2{margin:6px 0 10px}.poster-ornek ul{margin:10px 0 0;padding-left:18px;color:#4A3A31}
+@media(max-width:760px){.poster-ornek{grid-template-columns:1fr}.poster-ornek figure{max-width:340px;margin:0 auto}}

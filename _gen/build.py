@@ -115,7 +115,7 @@ def ust(dil, aktif, karsi_url):
     mobil = ('<a class="shop" href="/magaza/">Mağaza · Defterini al</a>' if dil == 'tr' else '<a class="shop" href="/en/#journals">Buy a journal</a>') + ''.join(f'<a href="{h}">{t}</a>' for h, t in MENU[dil])
     ana = '/' if dil == 'tr' else '/en/'
     serit = ('<a class="tstrip prn" href="/magaza/"><b>TANIŞMA FİYATI</b> <span class="geri" data-dil="tr"></span><small class="ts2">Şehir defterleri 10 Aralık 2026 saat 23.59\'a kadar 390 TL · 11 Aralık 2026\'dan itibaren 790 TL · <u>Mağazaya git</u></small></a>' if dil == 'tr'
-             else '<a class="tstrip prn" href="/en/#journals"><b>LAUNCH PRICE</b> <span class="geri" data-dil="en"></span><small class="ts2">City journals 390 TL until 23:59 on 10 December 2026 · 790 TL from 11 December 2026 · <u>See journals</u></small></a>')
+             else '<a class="tstrip prn" href="/en/#journals"><b>LAUNCH PRICE</b> <span class="geri" data-dil="en"></span><small class="ts2">City journals 390 TL until 23:59 on 10 December 2026 · 490 TL from 11 December (New Year price) 2026 · <u>See journals</u></small></a>')
     return serit + f'''<header><div class="wrap nav">
  <a class="logo" href="{ana}" aria-label="Uğrak"><img src="/logo-kiremit.png" alt="Uğrak" width="72" height="32"></a>
  <nav aria-label="{"Ana menü" if dil=="tr" else "Main menu"}">{linkler}</nav>
@@ -143,7 +143,7 @@ def alt(dil):
 </div></footer>
 '''
 
-FIYAT_JS = '''<script>(function(){var B=new Date('2026-12-10T23:59:59+03:00').getTime();function g(){var k=B-Date.now();document.querySelectorAll('.geri').forEach(function(e){if(k<=0){e.textContent='';return}var d=Math.floor(k/864e5),h=Math.floor(k%864e5/36e5),m=Math.floor(k%36e5/6e4);e.textContent=e.getAttribute('data-dil')==='en'?('ends in '+(d?d+'d ':'')+h+'h '+m+'m'):('bitmesine '+(d?d+' gün ':'')+h+' sa '+m+' dk')})}g();setInterval(g,30000)})();</script><script>(function(){var d=new Date();if(d>=new Date('2026-12-11T00:00:00+03:00')){document.querySelectorAll('.pr').forEach(function(e){e.textContent='790 TL'});document.querySelectorAll('.hept').forEach(function(e){e.textContent='3.160 TL'});document.documentElement.classList.add('fiyat-son');document.querySelectorAll('.prn').forEach(function(e){e.remove()})}})();</script>'''
+FIYAT_JS = '''<script>(function(){var B=new Date('2026-12-10T23:59:59+03:00').getTime();function g(){var k=B-Date.now();document.querySelectorAll('.geri').forEach(function(e){if(k<=0){e.textContent='';return}var d=Math.floor(k/864e5),h=Math.floor(k%864e5/36e5),m=Math.floor(k%36e5/6e4);e.textContent=e.getAttribute('data-dil')==='en'?('ends in '+(d?d+'d ':'')+h+'h '+m+'m'):('bitmesine '+(d?d+' gün ':'')+h+' sa '+m+' dk')})}g();setInterval(g,30000)})();</script><script>(function(){var d=new Date();if(d>=new Date('2027-01-01T00:00:00+03:00')){document.querySelectorAll('.pr').forEach(function(e){e.textContent='790 TL'});document.querySelectorAll('.hept').forEach(function(e){e.textContent='3.160 TL'});document.documentElement.classList.add('fiyat-son');document.querySelectorAll('.prn').forEach(function(e){e.remove()})}})();</script>'''
 
 def son(dil, sepet=False):
     s = '<script src="/sepet.js?v=13" defer></script>' if sepet else ''
@@ -233,7 +233,7 @@ def sehir_sayfasi(c, dil):
         ikinci = '<a class="btn ghost" href="/nasil-alinir/">Nasıl alınır?</a>'
     else:
         satin = f'<a class="btn" href="https://{c}.ugrakjournal.com/satin-al">Buy the journal</a>'
-        fiyat = '<span class="pr">390 TL</span><small class="prn">Launch price in Turkish lira · 790 TL from 11 December</small>'
+        fiyat = '<span class="pr">390 TL</span><small class="prn">Launch price in Turkish lira · 490 TL from 11 December (New Year price)</small>'
         cta_bas = f'{ad} Journal · Digital'
         cta_li = ['Opens like an app on your phone, works offline', 'Audio stories in English and Turkish', 'Place pages, walking routes, maps and small quests', 'Your own travel diary, colouring pages and stickers', 'Personal code, works on 2 devices']
         not_ = 'Payments are processed securely through Shopier. Prices are in Turkish lira (TRY); your bank or card provider may convert the amount into your currency, and exchange rates and any foreign transaction fees are set by your provider. Uğrak is based in Sinop, Türkiye. This is a digital product; nothing is shipped.'
@@ -358,7 +358,7 @@ def en_ana():
 {kartlar('en')}
 <h2 id="tips">Travel tips</h2><ul>{''.join(f'<li><a href="{yazi_url(y,"en")}">{E(y["baslik"][1])}</a></li>' for y in YAZI)}</ul>
 <h2 id="journals">The digital journals</h2>
-<div class="box"><p>Each journal costs <b class="pr">390 TL</b> <span class="prn">(launch price, 790 TL from 11 December)</span>. Buy it from the city guide page; checkout is on Shopier's secure page in Turkish lira. Your personal code appears right after payment, is emailed to you and works on two devices.</p>
+<div class="box"><p>Each journal costs <b class="pr">390 TL</b> <span class="prn">(launch price, 490 TL from 11 December (New Year price))</span>. Buy it from the city guide page; checkout is on Shopier's secure page in Turkish lira. Your personal code appears right after payment, is emailed to you and works on two devices.</p>
 <p style="margin:0">Available journals: <a href="https://sinop.ugrakjournal.com/satin-al">Sinop</a> · <a href="https://amasra.ugrakjournal.com/satin-al">Amasra</a> · <a href="https://kapadokya.ugrakjournal.com/satin-al">Cappadocia</a> · <a href="https://safranbolu.ugrakjournal.com/satin-al">Safranbolu</a>. See <a href="/en/help/">how it works</a>.</p></div>
 </div></main>'''
     yaz(yol, bas('en', 'Uğrak Journal · Interactive City Journals & Travel Guides for Türkiye', 'Free travel guides and app-like digital city journals for Sinop, Amasra, Cappadocia and Safranbolu, with audio stories in English and Turkish.', yol, 'index.html') + ust('en', '/en/', '/') + gov + son('en'))
@@ -500,7 +500,7 @@ def magaza():
     gov = f'''<p class="lede" style="font-size:17px;color:#4A3A31;margin:0">Sepete ekle, Shopier'de öde; kodun hemen gelir. <a href="/nasil-alinir/">Nasıl alınır?</a></p>
 <nav class="chips" aria-label="Bölümler"><a href="#sehir">Şehir defterleri</a><a href="#marti">Martı · Çocuk</a></nav>
 <h2 id="sehir">Şehir defterleri <small style="font:500 15px/1 var(--sans);color:var(--mut)">· Türkçe + İngilizce · telefonda uygulama gibi</small></h2>
-<div class="shopgrid">{sehir}</div><div class="hep"><button class="btn ghost" type="button" data-ugs-hep="sinop,amasra,kapadokya,safranbolu">4 şehir defterini birlikte seç</button><small>4 ayrı defter · toplam <span class="hept">1.560 TL</span></small></div><p class="note prn" style="margin-top:10px">Şehir defterlerinde tanışma fiyatı; 11 Aralık'tan itibaren 790 TL.</p>
+<div class="shopgrid">{sehir}</div><div class="hep"><button class="btn ghost" type="button" data-ugs-hep="sinop,amasra,kapadokya,safranbolu">4 şehir defterini birlikte seç</button><small>4 ayrı defter · toplam <span class="hept">1.560 TL</span></small></div><p class="note prn" style="margin-top:10px">Şehir defterlerinde tanışma fiyatı; 11 Aralık'tan itibaren 490 TL (yeni yıl fiyatı).</p>
 <h2 id="marti">Uğrak Çocuk · Martı'nın Defterleri <small style="font:500 15px/1 var(--sans);color:var(--mut)">· Türkçe</small></h2>
 <div class="shopgrid">{marti}</div>
 <h3 style="margin:30px 0 8px;font:500 22px/1.2 var(--serif,serif)">Yazdırılabilir PDF defterler</h3><div style="border:2px dashed #5E2318;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.5;color:#3a2d25"><b style="color:#5E2318">Bunlar ayrı satın alınır.</b> PDF defterler kodla açılan dijital defterlerden (şehir defterleri ve Merak Defterleri) farklıdır: sepete eklenmez, Shopier'de ayrı ödenir ve en geç 1 iş günü içinde e-postana gelir. A4 kâğıda yazdırılıp kalemle doldurulur; tıklanan, açılan bir şey yoktur. Her sayfada adın soyadın ve sipariş numaran yarı saydam filigran olarak yer alır.</div>

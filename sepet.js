@@ -3,7 +3,7 @@ var DM=function(){var v='';try{var q=new URLSearchParams(location.search).get('d
 /* Uğrak sepeti (site tarafı): "Sepete ekle" + alt çubuk + onay kartı → doğrudan Shopier ödemesi. 26 Kas 2026 */
 (function(){
 var ODEME='https://odeme.ugrakjournal.com/';
-var F={sinop:390,amasra:390,kapadokya:390,safranbolu:390,marti56:199,marti78:199,marti910:249};
+var F=(function(){var n=Date.now(),p=n<Date.UTC(2026,11,10,21)?390:(n<Date.UTC(2026,11,31,21)?490:790);return{sinop:p,amasra:p,kapadokya:p,safranbolu:p,marti56:199,marti78:199,marti910:249}})();
 var AD2={sinop:'Sinop Journal · Dijital',amasra:'Amasra Journal · Dijital',kapadokya:'Kapadokya Journal · Dijital',safranbolu:'Safranbolu Journal · Dijital',marti56:'Merak Defteri · 5–6 yaş',marti78:'Merak Defteri · 7–8 yaş',marti910:'Merak Defteri · 9–10 yaş'};
 var AD={sinop:'Sinop',amasra:'Amasra',kapadokya:'Kapadokya',safranbolu:'Safranbolu',marti56:'Merak 5–6',marti78:'Merak 7–8',marti910:'Merak 9–10'};
 var S=[];try{S=JSON.parse(localStorage.getItem('ug_sepet')||'[]').filter(function(k){return F[k]})}catch(e){}

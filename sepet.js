@@ -1,16 +1,16 @@
 /* ug-denemuhur: denemede kazanılan mühür satın almaya taşınır */
-var DM=function(){var v='';try{var q=new URLSearchParams(location.search).get('dm');if(q&&/^(sinop|kapadokya|amasra|safranbolu)\.\d{1,3}\.\d{8}$/.test(q)){localStorage.setItem('ug_dm',q);v=q}else v=localStorage.getItem('ug_dm')||''}catch(e){}return v};DM();
+var DM=function(){var v='';try{var q=new URLSearchParams(location.search).get('dm');if(q&&/^(sinop|kapadokya|amasra|safranbolu|istanbul)\.\d{1,3}\.\d{8}$/.test(q)){localStorage.setItem('ug_dm',q);v=q}else v=localStorage.getItem('ug_dm')||''}catch(e){}return v};DM();
 /* Uğrak sepeti (site tarafı): "Sepete ekle" + alt çubuk + onay kartı → doğrudan Shopier ödemesi. 26 Kas 2026 */
 (function(){
 var ODEME='https://odeme.ugrakjournal.com/';
-var F=(function(){var n=Date.now(),p=n<Date.UTC(2026,11,10,21)?390:(n<Date.UTC(2026,11,31,21)?490:790);return{sinop:p,amasra:p,kapadokya:p,safranbolu:p,marti56:199,marti78:199,marti910:249}})();
-var AD2={sinop:'Sinop Journal · Dijital',amasra:'Amasra Journal · Dijital',kapadokya:'Kapadokya Journal · Dijital',safranbolu:'Safranbolu Journal · Dijital',marti56:'Merak Defteri · 5–6 yaş',marti78:'Merak Defteri · 7–8 yaş',marti910:'Merak Defteri · 9–10 yaş'};
-var AD={sinop:'Sinop',amasra:'Amasra',kapadokya:'Kapadokya',safranbolu:'Safranbolu',marti56:'Merak 5–6',marti78:'Merak 7–8',marti910:'Merak 9–10'};
+var F=(function(){var n=Date.now(),p=n<Date.UTC(2026,11,10,21)?390:(n<Date.UTC(2026,11,31,21)?490:790);return{sinop:p,amasra:p,kapadokya:p,safranbolu:p,istanbul:p,marti56:199,marti78:199,marti910:249}})();
+var AD2={sinop:'Sinop Journal · Dijital',amasra:'Amasra Journal · Dijital',kapadokya:'Kapadokya Journal · Dijital',safranbolu:'Safranbolu Journal · Dijital',istanbul:'Galata Journal · Dijital',marti56:'Merak Defteri · 5–6 yaş',marti78:'Merak Defteri · 7–8 yaş',marti910:'Merak Defteri · 9–10 yaş'};
+var AD={sinop:'Sinop',amasra:'Amasra',kapadokya:'Kapadokya',safranbolu:'Safranbolu',istanbul:'Galata',marti56:'Merak 5–6',marti78:'Merak 7–8',marti910:'Merak 9–10'};
 var S=[];try{S=JSON.parse(localStorage.getItem('ug_sepet')||'[]').filter(function(k){return F[k]})}catch(e){}
 var Q={};try{Q=JSON.parse(localStorage.getItem('ug_adet')||'{}')||{}}catch(e){}
 function adet(k){return 1}
 function kaydet(){Object.keys(Q).forEach(function(k){if(S.indexOf(k)<0)delete Q[k]});try{localStorage.setItem('ug_sepet',JSON.stringify(S));localStorage.setItem('ug_adet',JSON.stringify(Q))}catch(e){}}
-function anahtar(href){var m=/^https:\/\/(sinop|amasra|kapadokya|safranbolu|marti56|marti78|marti910)\.ugrakjournal\.com\/satin-al/.exec(href||'');return m?m[1]:null}
+function anahtar(href){var m=/^https:\/\/(sinop|amasra|kapadokya|safranbolu|istanbul|marti56|marti78|marti910)\.ugrakjournal\.com\/satin-al/.exec(href||'');return m?m[1]:null}
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function tl(n){return n.toLocaleString('tr-TR')+' TL'}
 var st=document.createElement('style');st.textContent=
@@ -79,7 +79,7 @@ function ciz(pul){
  document.querySelectorAll('[data-ugs]').forEach(function(e){var on=S.indexOf(e.getAttribute('data-ugs'))>=0;e.classList.toggle('ugs-on',on);
   var b=e.classList.contains('ugs-ekle')?e:e.querySelector('.ugs-ekle');if(b){b.classList.toggle('on',on);b.textContent=on?'✓ Sepette':'Sepete ekle'}
   if(e.tagName==='A'&&e.classList.contains('btn'))e.textContent=on?'✓ Sepette':'Sepete ekle'})}
-function hepCiz(){document.querySelectorAll('button[data-ugs-hep]').forEach(function(b){var hep=b.getAttribute('data-ugs-hep').split(',').every(function(k){return S.indexOf(k)>=0});b.textContent=hep?'✓ 4 şehir defteri sepette':'4 şehir defterini birlikte seç'})}
+function hepCiz(){document.querySelectorAll('button[data-ugs-hep]').forEach(function(b){var hep=b.getAttribute('data-ugs-hep').split(',').every(function(k){return S.indexOf(k)>=0});var n=b.getAttribute('data-ugs-hep').split(',').length;b.textContent=hep?'✓ '+n+' şehir defteri sepette':n+' şehir defterini birlikte seç'})}
 function tog(k){var i=S.indexOf(k);if(i>=0)S.splice(i,1);else S.push(k);kaydet();ciz(i<0)}
 // 1) Şehir kartları ve "Satın al" düğmeleri
 document.querySelectorAll('a[href*=".ugrakjournal.com/satin-al"]').forEach(function(a){

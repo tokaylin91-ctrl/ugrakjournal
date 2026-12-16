@@ -86,14 +86,14 @@ def sahneler(dil):
  <span style="color:#777">Uğrak Journal · satis@ugrakjournal.com</span><h4>{T("Safranbolu defterin hazır","Your Safranbolu journal is ready")}</h4>
  <span>{T("Kodun:","Your code:")} <b>UGRK••••</b></span><span>{T("Aşağıdaki düğmeye telefonundan dokun.","Tap the button below on your phone.")}</span>
  <div class="pill" style="margin-top:8px">{T("Defterini aç →","Open your journal →")}</div></div><span class="tap" style="left:50%;top:60%"></span></div>
-<div class="sc" data-s="4" data-b="safari"><div class="bar">safranbolu.ugrakjournal.com</div><div class="pad app"><div class="mini-card"><img src="/g/safranbolu-carsi-g.webp" alt=""><div><b>Safranbolu Journal</b></div></div></div>
+<div class="sc" data-s="4" data-b="safari"><div class="bar">defter.ugrakjournal.com</div><div class="pad app"><div class="mini-card"><img src="/g/safranbolu-carsi-g.webp" alt=""><div><b>Safranbolu Journal</b></div></div></div>
  <div class="tbar"><span>‹</span><span>›</span><span title="Paylaş">⬆︎</span><span>☐</span><span>⧉</span></div>
  <div class="sheet"><div>{T("Kopyala","Copy")}</div><div>{T("Okuma Listesine Ekle","Add to Reading List")}</div><div class="hl">{T("Ana Ekrana Ekle","Add to Home Screen")} <span>⊞</span></div></div>
  <span class="tap" style="left:50%;top:91%"></span></div>
-<div class="sc" data-s="4" data-b="chrome"><div class="bar top">safranbolu.ugrakjournal.com <span style="margin-left:auto;padding-right:10px;font-size:16px">⋮</span></div><div class="pad app"><div class="mini-card"><img src="/g/safranbolu-carsi-g.webp" alt=""><div><b>Safranbolu Journal</b></div></div></div>
+<div class="sc" data-s="4" data-b="chrome"><div class="bar top">defter.ugrakjournal.com <span style="margin-left:auto;padding-right:10px;font-size:16px">⋮</span></div><div class="pad app"><div class="mini-card"><img src="/g/safranbolu-carsi-g.webp" alt=""><div><b>Safranbolu Journal</b></div></div></div>
  <div class="menu3"><div>{T("Yeni sekme","New tab")}</div><div>{T("Yer işaretleri","Bookmarks")}</div><div class="hl">{T("Ana ekrana ekle","Add to home screen")}</div><div>{T("Ayarlar","Settings")}</div></div>
  <span class="tap" style="left:91%;top:7%"></span></div>
-<div class="sc" data-s="5"><div class="home" style="flex:1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="ug"></i><small>Safranbolu</small></div><span class="tap" style="left:84%;top:21%"></span></div>
+<div class="sc" data-s="5"><div class="home" style="flex:1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="ug"></i><small>Uğrak</small></div><span class="tap" style="left:84%;top:21%"></span></div>
 <div class="sc app" data-s="6"><div class="pad" style="justify-content:center;text-align:center;gap:12px">
  <b style="font:500 20px/1.2 var(--serif)">{T("Kodunu gir","Enter your code")}</b><div class="typing"><span>UGRK7Q4M</span></div>
  <div class="pill">{T("Defteri aç","Open journal")}</div><span style="color:#777">{T("Bir kez girersin; sonra internetsiz de açılır.","Enter it once; after that it opens offline too.")}</span></div></div>

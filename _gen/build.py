@@ -421,7 +421,9 @@ def sabitler():
 ''', [{"@type": "AboutPage", "name": "About", "about": {"@id": SITE + "/#org"}}])
 
     yardim_tr = [
-      ("Defteri nasıl açarım?", "Ödemeden hemen sonra kişisel kodun ekranda görünür ve e-postana gelir. Defterin adresini telefonunda aç, kodu gir, sonra \"Ana ekrana ekle\" ile uygulama gibi kur."),
+      ("Defteri nasıl açarım?", "Ödemeden hemen sonra kişisel kodun ekranda görünür ve e-postana gelir. Telefonunda defter.ugrakjournal.com adresini aç, önce \"Ana ekrana ekle\" ile uygulama gibi kur. Sonra ana ekrandaki Uğrak simgesinden aç, şehrini seç ve kodunu gir. Bütün şehir defterlerin bu tek uygulamada durur."),
+      ("Eski uygulamamdan tek uygulamaya nasıl geçerim?", "Eski şehir uygulaman çalışmaya devam eder, kodun da geçerlidir. Notlarını, çizimlerini, fotoğraflarını ve rota geçmişini taşımak için eski uygulamada Ayarlar'a gir ve \"Tek uygulamaya geç\"e dokun; 8 karakterlik bir geçiş kodu çıkar. Yeni uygulamada şehrini seç ve bu kodu kod kutusuna yaz. Geçiş kodu 10 dakika geçerlidir ve bir kez kullanılır; gerekirse eski uygulamada \"Yeni kod al\"a dokun. Taşıma cihaz hakkından düşmez."),
+      ("Ana ekranımda iki simge var, hangisini kullanayım?", "Uğrak adlı simge yeni uygulamadır; bütün şehir defterlerin oradadır. Şehir adıyla duran simge eski uygulamandır. Bütün kayıtlarının yeni uygulamaya eksiksiz taşındığını kontrol ettikten sonra eski uygulamanın simgesini kaldırabilirsin."),
       ("Hangi telefonlarda çalışır?", "iPhone'da Safari, Android'de Chrome ile çalışır. İlk açılışta internet gerekir; sonra defter internetsiz de açılır."),
       ("Kaç cihazda kullanabilirim?", "Bir kod en fazla 2 cihazda çalışır. Kod kişiseldir; paylaşılamaz, devredilemez."),
       ("Kodum gelmedi ya da kayboldu.", "Önce e-postanın gereksiz (spam) klasörüne bak. Bulamazsan sipariş numaranla info@ugrakjournal.com adresine ya da WhatsApp'tan yaz; kodunu yeniden göndeririz."),

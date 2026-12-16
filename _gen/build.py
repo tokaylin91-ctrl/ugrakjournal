@@ -104,8 +104,8 @@ def bas(dil, baslik, aciklama, yol, karsi=None, ld=None, gorsel_url='/og-ugrak.j
 '''
 
 MENU = {
- 'tr': [('/sehirler/', 'Şehirler'), ('/dijital/', 'Uğrak Çocuk'), ('/nasil-alinir/', 'Nasıl alınır'), ('/hakkimizda/', 'Hakkımızda'), ('/yardim/', 'Yardım'), ('/iletisim/', 'İletişim')],
- 'en': [('/en/', 'City journals'), ('/en/how-to-buy/', 'How to buy'), ('/en/about/', 'About'), ('/en/help/', 'Help'), ('/en/contact/', 'Contact')],
+ 'tr': [('/sehirler/', 'Şehirler'), ('/dijital/', 'Uğrak Çocuk'), ('/nasil-alinir/', 'Nasıl alınır'), ('/hakkimizda/', 'Hakkımızda'), ('/yardim/', 'Yardım'), ('/iletisim/', 'İletişim'), ('https://defter.ugrakjournal.com/', 'Defterini aç')],
+ 'en': [('/en/', 'City journals'), ('/en/how-to-buy/', 'How to buy'), ('/en/about/', 'About'), ('/en/help/', 'Help'), ('/en/contact/', 'Contact'), ('https://defter.ugrakjournal.com/', 'Open your journal')],
 }
 
 def ust(dil, aktif, karsi_url):

@@ -3,6 +3,7 @@ var DM=function(){var v='';try{var q=new URLSearchParams(location.search).get('d
 /* Uğrak sepeti (site tarafı): "Sepete ekle" + alt çubuk + onay kartı → doğrudan Shopier ödemesi. 26 Kas 2026 */
 (function(){
 var ODEME='https://odeme.ugrakjournal.com/';
+var EN=/^en/i.test(document.documentElement.lang||'');function L(a,b){return EN?b:a}
 var F=(function(){var n=Date.now(),p=n<Date.UTC(2026,11,10,21)?390:(n<Date.UTC(2026,11,31,21)?490:790);return{sinop:p,amasra:p,kapadokya:p,safranbolu:p,istanbul:p,marti56:199,marti78:199,marti910:249}})();
 var AD2={sinop:'Sinop Journal · Dijital',amasra:'Amasra Journal · Dijital',kapadokya:'Kapadokya Journal · Dijital',safranbolu:'Safranbolu Journal · Dijital',istanbul:'Galata Journal · Dijital',marti56:'Merak Defteri · 5–6 yaş',marti78:'Merak Defteri · 7–8 yaş',marti910:'Merak Defteri · 9–10 yaş'};
 var AD={sinop:'Sinop',amasra:'Amasra',kapadokya:'Kapadokya',safranbolu:'Safranbolu',istanbul:'Galata',marti56:'Merak 5–6',marti78:'Merak 7–8',marti910:'Merak 9–10'};
@@ -32,15 +33,15 @@ var st=document.createElement('style');st.textContent=
 '.ugs-kart .ode{display:flex;width:100%;align-items:center;justify-content:center;min-height:54px;margin-top:12px;border:0;border-radius:14px;background:#5E2318;color:#fff;font:700 17px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}.ugs-kart .ode[disabled]{opacity:.6}'+
 '.ugs-kart .bil{font-size:14px;line-height:1.45;color:#2B1D17;background:#FBF4E6;border:1.5px solid #E9C27A;border-radius:12px;padding:10px 12px;margin:12px 0 0}.ugs-kart .not{font-size:13.5px;color:#6b5a4c;margin:10px 0 0;text-align:center}.ugs-kart .m{color:#b23808;font-size:14px;min-height:1em;margin-top:6px}';
 document.head.appendChild(st);
-var bar=document.createElement('div');bar.className='ugs-bar';bar.setAttribute('role','region');bar.setAttribute('aria-label','Sepet');
-bar.innerHTML='<div class="t" role="button" tabindex="0" aria-label="Sepeti düzenle"><b></b><small></small></div><a href="#" role="button">Ödemeye geç →</a>';document.body.appendChild(bar);
-var ort=document.createElement('div');ort.className='ugs-ort';ort.setAttribute('role','dialog');ort.setAttribute('aria-modal','true');ort.setAttribute('aria-label','Ödeme');
-ort.innerHTML='<div class="ugs-kart"><button class="x" type="button" aria-label="Kapat">×</button><h3>Sepetin</h3><ul></ul><button type="button" class="ekle2">+ Başka defter ekle</button>'+
- '<label><input type="checkbox" id="ugs-c1"><span><a target="_blank" rel="noopener" id="ugs-kl">Ön bilgilendirme ve satış koşullarını</a> okudum.</span></label>'+
- '<label><input type="checkbox" id="ugs-c2"><span>Kodlarımın ödemeden hemen sonra verilmesini istiyorum; dijital içerikte bu şekilde teslimle cayma hakkımın olmadığını biliyorum. Çalışmayan içerikle ilgili haklarım saklıdır.</span></label>'+
- '<p class="bil"><b>Kodun:</b> ödemeden hemen sonra <b>ugrakjournal.com/kod</b> sayfasında, ayrıca en geç 1 saat içinde e-postanda. (Shopier\'in onay e-postasında kod yazmaz.)</p>'+
- '<button class="ode" type="button">Shopier\'de öde →</button><div class="m" role="status"></div>'+
- '<p class="not">🔒 Adını, e-postanı ve kart bilgini yalnız Shopier\'in güvenli sayfasında yazarsın.</p></div>';
+var bar=document.createElement('div');bar.className='ugs-bar';bar.setAttribute('role','region');bar.setAttribute('aria-label',L('Sepet','Cart'));
+bar.innerHTML='<div class="t" role="button" tabindex="0" aria-label="'+L('Sepeti düzenle','Edit cart')+'"><b></b><small></small></div><a href="#" role="button">'+L('Ödemeye geç →','Checkout →')+'</a>';document.body.appendChild(bar);
+var ort=document.createElement('div');ort.className='ugs-ort';ort.setAttribute('role','dialog');ort.setAttribute('aria-modal','true');ort.setAttribute('aria-label',L('Ödeme','Checkout'));
+ort.innerHTML='<div class="ugs-kart"><button class="x" type="button" aria-label="'+L('Kapat','Close')+'">×</button><h3>'+L('Sepetin','Your cart')+'</h3><ul></ul><button type="button" class="ekle2">'+L('+ Başka defter ekle','+ Add another journal')+'</button>'+
+ '<label><input type="checkbox" id="ugs-c1"><span>'+L('<a target="_blank" rel="noopener" id="ugs-kl">Ön bilgilendirme ve satış koşullarını</a> okudum.','I have read the <a target="_blank" rel="noopener" id="ugs-kl">pre-contract information and terms of sale</a>.')+'</span></label>'+
+ '<label><input type="checkbox" id="ugs-c2"><span>'+L('Kodlarımın ödemeden hemen sonra verilmesini istiyorum; dijital içerikte bu şekilde teslimle cayma hakkımın olmadığını biliyorum. Çalışmayan içerikle ilgili haklarım saklıdır.','I want my codes delivered right after payment, and I understand that with immediate delivery of digital content I have no right of withdrawal. My rights regarding content that does not work are reserved.')+'</span></label>'+
+ '<p class="bil">'+L('<b>Kodun:</b> ödemeden hemen sonra <b>ugrakjournal.com/kod</b> sayfasında, ayrıca en geç 1 saat içinde e-postanda. (Shopier\'in onay e-postasında kod yazmaz.)','<b>Your code:</b> right after payment on <b>ugrakjournal.com/kod</b>, and in your email within 1 hour at the latest. (Shopier\'s confirmation email does not include the code.)')+'</p>'+
+ '<button class="ode" type="button">'+L('Shopier\'de öde →','Checkout via Shopier →')+'</button><div class="m" role="status"></div>'+
+ '<p class="not">🔒 '+L('Adını, e-postanı ve kart bilgini yalnız Shopier\'in güvenli sayfasında yazarsın.','You enter your name, email and card details only on Shopier\'s secure page.')+'</p></div>';
 document.body.appendChild(ort);
 function kapat(){ort.classList.remove('on')}
 var _ol={};function olay(o){if(_ol[o])return;_ol[o]=1;try{navigator.sendBeacon('https://kapadokya.ugrakjournal.com/api/dene/olay',JSON.stringify({o:o,k:(new URLSearchParams(location.search).get('k')||'').toLowerCase()}))}catch(e){}}
@@ -50,35 +51,35 @@ function ac(){olay('sepet-ac');
  if(!S.length){kapat();return}
  S.forEach(function(k){var n=adet(k);t+=F[k]*n;var li=document.createElement('li');li.innerHTML='<span></span><span></span><button type="button" class="cik">×</button>';
   li.children[0].textContent=AD2[k]||AD[k];li.lastElementChild.previousElementSibling.textContent=tl(F[k]*n);
-  var c=li.querySelector('.cik');c.setAttribute('aria-label',(AD2[k]||AD[k])+' sepetten çıkar');c.onclick=function(){var i=S.indexOf(k);if(i>=0)S.splice(i,1);kaydet();ciz(false);ac()};ul.appendChild(li)});
+  var c=li.querySelector('.cik');c.setAttribute('aria-label',(AD2[k]||AD[k])+L(' sepetten çıkar',': remove from cart'));c.onclick=function(){var i=S.indexOf(k);if(i>=0)S.splice(i,1);kaydet();ciz(false);ac()};ul.appendChild(li)});
  var hd=ort.querySelector('.hd');if(!hd){hd=document.createElement('details');hd.className='hd';ul.parentNode.insertBefore(hd,ul.nextSibling)}
- hd.hidden=false;hd.innerHTML='<summary>Hediye ya da toplu alım mı?</summary><b>Her defter tek kişiliktir.</b> Hediye etmek istediğin kişi için ayrı bir defter al, kodunu <b>açmadan</b> ona gönder.<br><b>Tur, gezi grubu, okul ya da kurum için toplu alım mı düşünüyorsun?</b> Bize yaz, sana özel paket hazırlayalım: <a href="https://wa.me/905468466288?text='+encodeURIComponent('Merhaba, toplu Uğrak defteri almak istiyoruz (tur / grup / kurum).')+'" target="_blank" rel="noopener">WhatsApp</a> · satis@ugrakjournal.com';
- var li=document.createElement('li');li.className='top';li.innerHTML='<span>Toplam</span><span></span><span style="width:44px"></span>';li.children[1].textContent=tl(t);ul.appendChild(li);
+ hd.hidden=false;hd.innerHTML=L('<summary>Hediye ya da toplu alım mı?</summary><b>Her defter tek kişiliktir.</b> Hediye etmek istediğin kişi için ayrı bir defter al, kodunu <b>açmadan</b> ona gönder.<br><b>Tur, gezi grubu, okul ya da kurum için toplu alım mı düşünüyorsun?</b> Bize yaz, sana özel paket hazırlayalım:','<summary>A gift or a group purchase?</summary><b>Each journal is for one person.</b> Buy a separate journal for the person you want to gift, and send them the code <b>without opening it</b>.<br><b>Buying for a tour, travel group, school or organisation?</b> Write to us and we will prepare a package for you:')+' <a href="https://wa.me/905468466288?text='+encodeURIComponent('Merhaba, toplu Uğrak defteri almak istiyoruz (tur / grup / kurum).')+'" target="_blank" rel="noopener">WhatsApp</a> · satis@ugrakjournal.com';
+ var li=document.createElement('li');li.className='top';li.innerHTML='<span>'+L('Toplam','Total')+'</span><span></span><span style="width:44px"></span>';li.children[1].textContent=tl(t);ul.appendChild(li);
  ort.querySelector('#ugs-kl').href=ODEME+'?u='+S.join(',')+'#kosullar';ort.querySelector('.m').textContent='';
- var b=ort.querySelector('.ode');b.disabled=false;b.textContent='Shopier\'de öde · '+tl(t)+' →';
+ var b=ort.querySelector('.ode');b.disabled=false;b.textContent=L('Shopier\'de öde · ','Checkout via Shopier · ')+tl(t)+' →';
  ort.classList.add('on')}
 bar.querySelector('a').addEventListener('click',function(e){e.preventDefault();if(S.length)ac()});
 bar.querySelector('.t').addEventListener('click',function(){if(S.length)ac()});
 ort.querySelector('.ekle2').onclick=function(){kapat();if(!/\/magaza\/?$/.test(location.pathname))location.href='/magaza/'};
 ort.querySelector('.ode').addEventListener('click',function(){olay('shopier-gecis');
  var m=ort.querySelector('.m'),b=this;
- if(!document.getElementById('ugs-c1').checked||!document.getElementById('ugs-c2').checked){m.textContent='Devam etmek için iki kutuyu da işaretle.';return}
- b.disabled=true;b.textContent='Shopier açılıyor…';
+ if(!document.getElementById('ugs-c1').checked||!document.getElementById('ugs-c2').checked){m.textContent=L('Devam etmek için iki kutuyu da işaretle.','Tick both boxes to continue.');return}
+ b.disabled=true;b.textContent=L('Shopier açılıyor…','Opening Shopier…');
  fetch(ODEME+'api/sepet/baslat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k:(new URLSearchParams(location.search).get('k')||''),dm:DM(),u:S,adet:S.length===1?adet(S[0]):1,c1:true,c2:true,v:'2026-11-27'})}).then(function(r){return r.json()}).then(function(r){
   if(!r||!r.ok||!r.url)throw new Error(r&&r.err||'hata');
   var nA=r.adet||1,url=r.url,kA=S[0];S=[];Q={};kaydet();try{localStorage.setItem('ug_son',JSON.stringify({t:r.t,z:Date.now()}))}catch(x){}try{localStorage.removeItem('ug_dm')}catch(x){}
   if(nA>1&&!/products=/.test(url)){var kr=ort.querySelector('.ugs-kart');kr.innerHTML='<button class="x" type="button" aria-label="Kapat">×</button><h3>Son bir adım: adedi kontrol et</h3><p class="adim2">Shopier sayfasında <b>Adet</b> kutusunda şu sayı yazmalı:</p><span class="buyuk">'+nA+'</span><p class="adim2">'+esc(AD2[kA]||'')+' · '+nA+' × '+tl(F[kA])+' = <b>'+tl(F[kA]*nA)+'</b></p><p class="adim2">Adet hazır gelir; ödemeden önce adedi ve toplamı kontrol et, sonra <b>Hemen al</b>\'a dokun. Adet 1 olursa yalnız 1 kod oluşur.</p><a class="ode" href="'+url+'" style="text-decoration:none">Shopier\'e geç · Adet '+nA+' →</a><p class="not">Ödemeden sonra ugrakjournal.com/kod adresine dön; '+nA+' kodun ve hediye kartların orada.</p>';kr.querySelector('.x').onclick=function(){location.reload()};ciz(false);return}
   location.href=url;
- }).catch(function(x){b.disabled=false;b.textContent='Shopier\'de öde →';m.textContent=String(x&&x.message)==='kapali'?'Sepet şu an kapalı; birazdan tekrar dene.':'Bir sorun oldu, tekrar dene. Sürerse satis@ugrakjournal.com'})});
+ }).catch(function(x){b.disabled=false;b.textContent=L('Shopier\'de öde →','Checkout via Shopier →');m.textContent=String(x&&x.message)==='kapali'?L('Sepet şu an kapalı; birazdan tekrar dene.','The cart is closed right now; try again shortly.'):L('Bir sorun oldu, tekrar dene. Sürerse satis@ugrakjournal.com','Something went wrong, please try again. If it continues: satis@ugrakjournal.com')})});
 function ciz(pul){
  var t=S.reduce(function(a,k){return a+F[k]*adet(k)},0),n=S.reduce(function(a,k){return a+adet(k)},0);
- bar.querySelector('b').textContent=n+' defter · '+tl(t);
- bar.querySelector('small').textContent=S.map(function(k){return AD[k]+(adet(k)>1?' ×'+adet(k):'')}).join(' · ')+'  ·  düzenle';
+ bar.querySelector('b').textContent=n+L(' defter · ',n>1?' journals · ':' journal · ')+tl(t);
+ bar.querySelector('small').textContent=S.map(function(k){return AD[k]+(adet(k)>1?' ×'+adet(k):'')}).join(' · ')+L('  ·  düzenle','  ·  edit');
  bar.querySelector('a').href='#';
  bar.classList.toggle('on',S.length>0);if(typeof hepCiz==='function')hepCiz();if(pul){bar.classList.remove('pul');void bar.offsetWidth;bar.classList.add('pul')}
  document.querySelectorAll('[data-ugs]').forEach(function(e){var on=S.indexOf(e.getAttribute('data-ugs'))>=0;e.classList.toggle('ugs-on',on);
-  var b=e.classList.contains('ugs-ekle')?e:e.querySelector('.ugs-ekle');if(b){b.classList.toggle('on',on);b.textContent=on?'✓ Sepette':'Sepete ekle'}
-  if(e.tagName==='A'&&e.classList.contains('btn'))e.textContent=on?'✓ Sepette':'Sepete ekle'})}
+  var b=e.classList.contains('ugs-ekle')?e:e.querySelector('.ugs-ekle');if(b){b.classList.toggle('on',on);b.textContent=on?L('✓ Sepette','✓ In cart'):L('Sepete ekle','Add to cart')}
+  if(e.tagName==='A'&&e.classList.contains('btn'))e.textContent=on?L('✓ Sepette','✓ In cart'):L('Sepete ekle','Add to cart')})}
 function hepCiz(){document.querySelectorAll('button[data-ugs-hep]').forEach(function(b){var hep=b.getAttribute('data-ugs-hep').split(',').every(function(k){return S.indexOf(k)>=0});var n=b.getAttribute('data-ugs-hep').split(',').length;b.textContent=hep?'✓ '+n+' şehir defteri sepette':n+' şehir defterini birlikte seç'})}
 function tog(k){var i=S.indexOf(k);if(i>=0)S.splice(i,1);else S.push(k);kaydet();ciz(i<0)}
 // 1) Şehir kartları ve "Satın al" düğmeleri

@@ -118,7 +118,7 @@ def sayfa(sehir, dil):
                 m = re.search(r'\[([^\]→]+)→\s*(\S+)\]', s)
                 if m:
                     ek = (s[:m.start()] + ' ' + s[m.end():]).strip().strip('·').strip()
-                    ust_dene = bant(m.group(1).strip(), dene_url(m.group(2)), en, ek=ek)
+                    ust_dene = bant(m.group(1).strip(), dene_url(m.group(2)), en, ek=ek, anahtar=(sehir, dil))
                     continue
                 lede.append(satir_ici(s)); continue
             continue
@@ -177,7 +177,23 @@ def slug(s):
     tr = str.maketrans('çğıöşüâîûÇĞİÖŞÜ', 'cgiosuaiuCGIOSU')
     return re.sub(r'[^a-z0-9]+', '-', s.translate(tr).lower()).strip('-')[:40]
 
-def bant(metin, url, en, ek=''):
+BANT = {
+ ('galata','tr'): ('Ücretsiz deneme', 'Galata defterini ücretsiz dene', ''),
+ ('galata','en'): ('Free trial', 'Try the Galata journal free', ''),
+ ('kapadokya','tr'): ('Ücretsiz deneme', 'Kapadokya defterini ücretsiz dene', ''),
+ ('kapadokya','en'): ('Free trial', 'Try the Cappadocia journal free', ''),
+ ('sultanahmet','tr'): ('Sultanahmet defteri yakında', 'Bu arada Galata defterini ücretsiz dene', None),
+ ('sultanahmet','en'): ('Sultanahmet journal coming soon', 'Meanwhile, try the Galata journal free', None),
+ ('saraybosna','tr'): ('Saraybosna defteri yakında', 'Bu arada bir Uğrak defterini ücretsiz dene: Galata, İstanbul', None),
+ ('saraybosna','en'): ('Sarajevo journal coming soon', 'Meanwhile, try an Uğrak journal free: Galata, Istanbul', None),
+}
+def bant(metin, url, en, ek='', anahtar=None):
+    if anahtar in BANT:
+        u, g, e = BANT[anahtar]
+        return ('<a class="dene-bant" href="%s"><span><span class="db-u">%s</span>%s</span><span aria-hidden="true" class="db-o">→</span></a>'
+                % (esc(url), esc(u), esc(g)))
+    return bant_eski(metin, url, en, ek)
+def bant_eski(metin, url, en, ek=''):
     ust = 'Ücretsiz deneme' if not en else 'Free trial'
     m = re.match(r'^(Ücretsiz dene|Try it free)\s*:\s*(.*)$', metin)
     govde = m.group(2) if m else metin
@@ -319,9 +335,9 @@ def yaz(sehir, dil):
             'Daha fazlası' if not en else 'More', C['sehir_sayfa'][1 if en else 0],
             ('%s gezi rehberi' % P['ad']) if not en else ('%s travel guide' % P['ad']))
     main = ('<main><div class="wrap">\n<p class="crumb">%s</p>\n<div class="bg-ust"><span class="eyebrow">%s</span><h1>%s</h1>'
-            '<p class="bg-alt">%s</p>%s<p class="updated">%s</p>%s</div>\n<div class="bg">\n%s\n%s%s\n</div></div></main>'
+            '<p class="bg-alt">%s</p>%s%s<p class="updated">%s</p></div>\n<div class="bg">\n%s\n%s%s\n</div></div></main>'
             % (crumb, 'Gezi planı · 1 günde' if not en else 'Day plan · one day', satir_ici(P['h1']), satir_ici(P['alt']),
-               ''.join('<p class="lede">%s</p>' % l for l in P['lede']), P['guncel'], P['ust_dene'],
+               P['ust_dene'], ''.join('<p class="lede">%s</p>' % l for l in P['lede']), P['guncel'],
                '\n'.join(P['govde']), kardes, sehir_l))
     scripts = '\n<script src="/sepet.js?v=15" defer></script>\n<script src="/k.js?v=3" defer></script>\n</body>\n</html>\n'
     out = head + ust + main + '\n' + footer + scripts

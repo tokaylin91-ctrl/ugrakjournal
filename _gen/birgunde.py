@@ -22,6 +22,9 @@ SEHIR = {
    kardes=('galata', "Galata'da 1 gün", 'One day in Galata')),
  'saraybosna': dict(ad=('Saraybosna', 'Sarajevo'), tr='/sehirler/saraybosna/bir-gunde/', en='/en/cities/sarajevo/one-day/',
    ugs=None, sehir_sayfa=None, harita='saraybosna-bir-gunde-harita.webp', hw=(1109, 781), kardes=None),
+ 'sinop': dict(ad=('Sinop', 'Sinop'), tr='/sehirler/sinop/bir-gunde/', en='/en/cities/sinop/one-day/',
+   ugs='sinop', sehir_sayfa=('/sehirler/sinop/', '/en/cities/sinop/'),
+   harita='sinop-bir-gunde-harita.webp', hw=(1400, 473), kardes=None),
 }
 # Duraktan bir sonrakine yürüme (m). Galata: uygulamanın rota/yol.json'u; Sultanahmet: rota çizgisinden, 3,74 km'ye ölçekli;
 # Saraybosna: OSM yaya ağı (rota-olc.py v2 sırası, 2,59 km). Kapadokya: mesafe verilmez (metin kuralı).
@@ -135,7 +138,8 @@ def sayfa(sehir, dil):
         # paragraf
         s = ' '.join(v)
         if re.match(r'^\[(HARİTA|MAP)\b', s):
-            govde.append(harita_fig(harita, C['hw'], ad, en, sehir)); continue
+            not_ = re.sub(r'^\[[^\]]*\]\s*', '', s).strip()
+            govde.append(harita_fig(harita, C['hw'], ad, en, sehir, not_)); continue
         m = re.match(r'^\*\*(\d+)\.\s+(.+?)\*\*\s*(.*)$', s, re.S)
         if m and bolum and re.match(r'^(\d+ durak|(The )?\d+ stops)', bolum):
             n = int(m.group(1)); ad_d = m.group(2).rstrip('.'); metin = m.group(3)
@@ -186,6 +190,8 @@ BANT = {
  ('sultanahmet','en'): ('Sultanahmet journal coming soon', 'Meanwhile, try the Galata journal free', None),
  ('saraybosna','tr'): ('Saraybosna defteri yakında', 'Bu arada bir Uğrak defterini ücretsiz dene: Galata, İstanbul', None),
  ('saraybosna','en'): ('Sarajevo journal coming soon', 'Meanwhile, try an Uğrak journal free: Galata, Istanbul', None),
+ ('sinop','tr'): ('Ücretsiz deneme', 'Sinop defterini ücretsiz dene', ''),
+ ('sinop','en'): ('Free trial', 'Try the Sinop journal free', ''),
 }
 def bant(metin, url, en, ek='', anahtar=None):
     if anahtar in BANT:
@@ -214,18 +220,22 @@ def cta_satiri(s, dene, C, en):
         if re.match(r'^(Sepete ekle|Add to basket)', t):
             if C['ugs']:
                 parcalar.append('<span class="pr">%s</span><button class="btn" type="button" data-ugs="%s">%s</button>'
-                                % (FIYAT, C['ugs'], 'Sepete ekle' if not en else 'Add to basket'))
+                                % (FIYAT, C['ugs'], 'Sepete ekle' if not en else 'Add to cart'))
             continue
         parcalar.append('<a class="btn" href="%s">%s</a>' % (esc(dene), esc(t)))
     return '<div class="quick">%s</div>' % ''.join(parcalar)
 
-def harita_fig(img, hw, ad, en, sehir):
+def harita_fig(img, hw, ad, en, sehir, not_=''):
     alt = ('%s yürüyüş rotası haritası, numaralı duraklarla' % ad) if not en else ('Map of the %s walking route with numbered stops' % ad)
     if sehir == 'kapadokya':
         alt = 'Göreme ve Uçhisar arasındaki gezi planı haritası, numaralı duraklarla' if not en else 'Map of the Göreme–Uçhisar day plan with numbered stops'
+    if sehir == 'sinop':
+        alt = 'Sinop merkezi haritası, 9 numaralı durakla; Hamsilos ve İnceburun batıda' if not en else 'Map of central Sinop with 9 numbered stops; Hamsilos and İnceburun lie to the west'
     atif = '© OpenStreetMap katkıda bulunanlar (ODbL)' if not en else '© OpenStreetMap contributors (ODbL)'
     if sehir == 'kapadokya':
         atif = ('geoBoundaries (CC BY 4.0) · ' if True else '') + atif
+    if not_:
+        atif = satir_ici(not_.rstrip('.'))
     return ('<figure class="rota-harita"><img src="/sehirler/img/%s" alt="%s" width="%d" height="%d" loading="lazy">'
             '<figcaption>%s · <a href="#%s">%s</a></figcaption></figure>'
             % (img, esc(alt), hw[0], hw[1], atif, 'duraklar' if not en else 'stops', 'Duraklara geç' if not en else 'Jump to the stops'))
@@ -339,7 +349,7 @@ def yaz(sehir, dil):
             % (crumb, 'Gezi planı · 1 günde' if not en else 'Day plan · one day', satir_ici(P['h1']), satir_ici(P['alt']),
                P['ust_dene'], ''.join('<p class="lede">%s</p>' % l for l in P['lede']), P['guncel'],
                '\n'.join(P['govde']), kardes, sehir_l))
-    scripts = '\n<script src="/sepet.js?v=15" defer></script>\n<script src="/k.js?v=3" defer></script>\n</body>\n</html>\n'
+    scripts = '\n<script src="/sepet.js?v=16" defer></script>\n<script src="/k.js?v=3" defer></script>\n</body>\n</html>\n'
     out = head + ust + main + '\n' + footer + scripts
     hedef = os.path.join(KOK, P['yol'].strip('/'), 'index.html')
     os.makedirs(os.path.dirname(hedef), exist_ok=True)

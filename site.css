@@ -137,7 +137,7 @@ footer{background:var(--deri2);color:#EAD3BD;padding:48px 0 calc(40px + env(safe
  .prod a.more{display:none}
  .prod .row{padding-top:4px}
  .prod .pr,.prod .fy{font-size:19px}
- .prod .pr::after{content:" · tanışma";font:600 11.5px/1 var(--sans);color:var(--kiremit);letter-spacing:.04em}
+ .prod .pr::after{content:none;font:600 11.5px/1 var(--sans);color:var(--kiremit);letter-spacing:.04em}
  .prod .btn,.prod .ugs-ekle{min-height:44px;min-width:88px;padding:0 14px;font-size:14px}
 }
 .fiyat-son .prod .pr::after{content:none}

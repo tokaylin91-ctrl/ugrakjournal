@@ -323,7 +323,7 @@ def yaz(sehir, dil):
             '<meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:locale" content="%s">\n'
             '<meta name="theme-color" content="#5E2318">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">\n'
-            '<link rel="stylesheet" href="/site.css?v=6">\n%s\n%s\n</head>'
+            '<link rel="stylesheet" href="/site.css?v=7">\n%s\n%s\n</head>'
             % (dil, esc(P['title']), esc(P['desc']), url, trurl, enurl, trurl, url, esc(P['title']), esc(P['desc']), og,
                'en_GB' if en else 'tr_TR', CSS, jsonld(P, sehir, dil)))
     if en:

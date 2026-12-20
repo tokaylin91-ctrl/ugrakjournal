@@ -4,7 +4,7 @@ var DM=function(){var v='';try{var q=new URLSearchParams(location.search).get('d
 (function(){
 var ODEME='https://odeme.ugrakjournal.com/';
 var EN=/^en/i.test(document.documentElement.lang||'');function L(a,b){return EN?b:a}
-var F=(function(){var n=Date.now(),p=n<Date.UTC(2026,11,10,21)?390:(n<Date.UTC(2026,11,31,21)?490:790);return{sinop:p,amasra:p,kapadokya:p,safranbolu:p,istanbul:p,marti56:199,marti78:199,marti910:249}})();
+var F=(function(){var n=Date.now(),p=490;return{sinop:p,amasra:p,kapadokya:p,safranbolu:p,istanbul:p,marti56:199,marti78:199,marti910:249}})();
 var AD2={sinop:'Sinop Journal · Dijital',amasra:'Amasra Journal · Dijital',kapadokya:'Kapadokya Journal · Dijital',safranbolu:'Safranbolu Journal · Dijital',istanbul:'Galata Journal · Dijital',marti56:'Merak Defteri · 5–6 yaş',marti78:'Merak Defteri · 7–8 yaş',marti910:'Merak Defteri · 9–10 yaş'};
 var AD={sinop:'Sinop',amasra:'Amasra',kapadokya:'Kapadokya',safranbolu:'Safranbolu',istanbul:'Galata',marti56:'Merak 5–6',marti78:'Merak 7–8',marti910:'Merak 9–10'};
 var S=[];try{S=JSON.parse(localStorage.getItem('ug_sepet')||'[]').filter(function(k){return F[k]})}catch(e){}

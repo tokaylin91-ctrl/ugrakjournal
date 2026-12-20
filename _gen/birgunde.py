@@ -25,6 +25,9 @@ SEHIR = {
  'sinop': dict(ad=('Sinop', 'Sinop'), tr='/sehirler/sinop/bir-gunde/', en='/en/cities/sinop/one-day/',
    ugs='sinop', sehir_sayfa=('/sehirler/sinop/', '/en/cities/sinop/'),
    harita='sinop-bir-gunde-harita.webp', hw=(1400, 473), kardes=None),
+ 'amasra': dict(ad=('Amasra', 'Amasra'), tr='/sehirler/amasra/bir-gunde/', en='/en/cities/amasra/one-day/',
+   ugs='amasra', sehir_sayfa=('/sehirler/amasra/', '/en/cities/amasra/'),
+   harita='amasra-bir-gunde-harita.webp', hw=(1400, 1592), kardes=None),
 }
 # Duraktan bir sonrakine yürüme (m). Galata: uygulamanın rota/yol.json'u; Sultanahmet: rota çizgisinden, 3,74 km'ye ölçekli;
 # Saraybosna: OSM yaya ağı (rota-olc.py v2 sırası, 2,59 km). Kapadokya: mesafe verilmez (metin kuralı).
@@ -231,6 +234,8 @@ def harita_fig(img, hw, ad, en, sehir, not_=''):
         alt = 'Göreme ve Uçhisar arasındaki gezi planı haritası, numaralı duraklarla' if not en else 'Map of the Göreme–Uçhisar day plan with numbered stops'
     if sehir == 'sinop':
         alt = 'Sinop merkezi haritası, 9 numaralı durakla; Hamsilos ve İnceburun batıda' if not en else 'Map of central Sinop with 9 numbered stops; Hamsilos and İnceburun lie to the west'
+    if sehir == 'amasra':
+        alt = 'Amasra merkezi haritası, 9 numaralı durakla; Kuşkayası ve Bakacak merkezin dışında' if not en else 'Map of central Amasra with 9 numbered stops; Kuşkayası and Bakacak lie outside the centre'
     atif = '© OpenStreetMap katkıda bulunanlar (ODbL)' if not en else '© OpenStreetMap contributors (ODbL)'
     if sehir == 'kapadokya':
         atif = ('geoBoundaries (CC BY 4.0) · ' if True else '') + atif

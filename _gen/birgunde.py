@@ -28,6 +28,9 @@ SEHIR = {
  'amasra': dict(ad=('Amasra', 'Amasra'), tr='/sehirler/amasra/bir-gunde/', en='/en/cities/amasra/one-day/',
    ugs='amasra', sehir_sayfa=('/sehirler/amasra/', '/en/cities/amasra/'),
    harita='amasra-bir-gunde-harita.webp', hw=(1400, 1592), kardes=None),
+ 'safranbolu': dict(ad=('Safranbolu', 'Safranbolu'), tr='/sehirler/safranbolu/bir-gunde/', en='/en/cities/safranbolu/one-day/',
+   ugs='safranbolu', sehir_sayfa=('/sehirler/safranbolu/', '/en/cities/safranbolu/'),
+   harita=('safranbolu-bir-gunde-harita.webp', 'safranbolu-bir-gunde-harita-en.webp'), hw=(1400, 1083), kardes=None),
 }
 # Duraktan bir sonrakine yürüme (m). Galata: uygulamanın rota/yol.json'u; Sultanahmet: rota çizgisinden, 3,74 km'ye ölçekli;
 # Saraybosna: OSM yaya ağı (rota-olc.py v2 sırası, 2,59 km). Kapadokya: mesafe verilmez (metin kuralı).
@@ -220,10 +223,12 @@ def cta_satiri(s, dene, C, en):
         mm = re.match(r'^(.+?)\s*→\s*(\S+)$', t)
         if mm:
             parcalar.append('<a class="btn" href="%s">%s</a>' % (esc(dene_url(mm.group(2))), esc(mm.group(1)))); continue
-        if re.match(r'^(Sepete ekle|Add to basket)', t):
+        if re.match(r'^(Sepete ekle|Add to basket|.+ defterini al\b|Get the .+ Journal\b)', t):
             if C['ugs']:
+                etiket = re.split(r'\s+[—–-]\s+', t)[0].strip()
+                if re.match(r'^(Sepete ekle|Add to basket)', etiket): etiket = 'Sepete ekle' if not en else 'Add to cart'
                 parcalar.append('<span class="pr">%s</span><button class="btn" type="button" data-ugs="%s">%s</button>'
-                                % (FIYAT, C['ugs'], 'Sepete ekle' if not en else 'Add to cart'))
+                                % (FIYAT, C['ugs'], esc(etiket)))
             continue
         parcalar.append('<a class="btn" href="%s">%s</a>' % (esc(dene), esc(t)))
     return '<div class="quick">%s</div>' % ''.join(parcalar)
@@ -236,6 +241,8 @@ def harita_fig(img, hw, ad, en, sehir, not_=''):
         alt = 'Sinop merkezi haritası, 9 numaralı durakla; Hamsilos ve İnceburun batıda' if not en else 'Map of central Sinop with 9 numbered stops; Hamsilos and İnceburun lie to the west'
     if sehir == 'amasra':
         alt = 'Amasra merkezi haritası, 9 numaralı durakla; Kuşkayası ve Bakacak merkezin dışında' if not en else 'Map of central Amasra with 9 numbered stops; Kuşkayası and Bakacak lie outside the centre'
+    if sehir == 'safranbolu':
+        alt = 'Safranbolu Çarşı haritası, 9 numaralı durakla; İncekaya Su Kemeri kuzeyde' if not en else 'Map of the Safranbolu Çarşı with 9 numbered stops; the İncekaya Aqueduct lies to the north'
     atif = '© OpenStreetMap katkıda bulunanlar (ODbL)' if not en else '© OpenStreetMap contributors (ODbL)'
     if sehir == 'kapadokya':
         atif = ('geoBoundaries (CC BY 4.0) · ' if True else '') + atif

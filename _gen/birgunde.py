@@ -361,7 +361,7 @@ def yaz(sehir, dil):
             % (crumb, 'Gezi planı · 1 günde' if not en else 'Day plan · one day', satir_ici(P['h1']), satir_ici(P['alt']),
                P['ust_dene'], ''.join('<p class="lede">%s</p>' % l for l in P['lede']), P['guncel'],
                '\n'.join(P['govde']), kardes, sehir_l))
-    scripts = '\n<script src="/sepet.js?v=16" defer></script>\n<script src="/k.js?v=3" defer></script>\n</body>\n</html>\n'
+    scripts = '\n<script src="/sepet.js?v=17" defer></script>\n<script src="/k.js?v=3" defer></script>\n</body>\n</html>\n'
     out = head + ust + main + '\n' + footer + scripts
     hedef = os.path.join(KOK, P['yol'].strip('/'), 'index.html')
     os.makedirs(os.path.dirname(hedef), exist_ok=True)

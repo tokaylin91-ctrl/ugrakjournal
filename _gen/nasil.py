@@ -43,6 +43,7 @@ CSS = r'''<style>
 .sc.on .sheet{transform:none}
 .sheet div{background:#fff;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
 .sheet .hl{outline:2px solid var(--kiremit)}
+.sc[data-b=safari] .menu3{top:auto;bottom:58px;width:56%;transform-origin:bottom right;transition-delay:.4s}.sc[data-b=safari] .sheet{transition-delay:1.8s}
 .tbar{height:44px;border-top:1px solid #ddd;background:#f7f7f7;display:flex;justify-content:space-around;align-items:center;font-size:17px;color:#1a73e8;flex:none;margin-bottom:12px}
 .menu3{position:absolute;right:8px;top:56px;width:72%;background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.22);padding:6px 0;transform:scale(.6);transform-origin:top right;opacity:0;transition:.4s .7s}
 .sc.on .menu3{transform:none;opacity:1}
@@ -86,10 +87,11 @@ def sahneler(dil):
  <span style="color:#777">Uğrak Journal · satis@ugrakjournal.com</span><h4>{T("Safranbolu defterin hazır","Your Safranbolu journal is ready")}</h4>
  <span>{T("Kodun:","Your code:")} <b>UGRK••••</b></span><span>{T("Aşağıdaki düğmeye telefonundan dokun.","Tap the button below on your phone.")}</span>
  <div class="pill" style="margin-top:8px">{T("Defterini aç →","Open your journal →")}</div></div><span class="tap" style="left:50%;top:60%"></span></div>
-<div class="sc" data-s="4" data-b="safari"><div class="bar">defter.ugrakjournal.com</div><div class="pad app"><div class="mini-card"><img src="/g/safranbolu-carsi-g.webp" alt=""><div><b>Safranbolu Journal</b></div></div></div>
- <div class="tbar"><span>‹</span><span>›</span><span title="Paylaş">⬆︎</span><span>☐</span><span>⧉</span></div>
+<div class="sc" data-s="4" data-b="safari"><div class="bar">Safari</div><div class="pad app"><div class="mini-card"><img src="/g/safranbolu-carsi-g.webp" alt=""><div><b>Safranbolu Journal</b></div></div></div>
+ <div class="tbar"><span>‹</span><span style="font-size:11px;color:#333">defter.ugrakjournal.com</span><span>☰</span></div>
+ <div class="menu3"><div>{T("Yer İşareti Ekle","Add Bookmark")}</div><div class="hl">{T("Paylaş","Share")} ⬆︎</div><div>{T("Sayfada Bul","Find on Page")}</div></div>
  <div class="sheet"><div>{T("Kopyala","Copy")}</div><div>{T("Okuma Listesine Ekle","Add to Reading List")}</div><div class="hl">{T("Ana Ekrana Ekle","Add to Home Screen")} <span>⊞</span></div></div>
- <span class="tap" style="left:50%;top:91%"></span></div>
+ <span class="tap" style="left:84%;top:91%"></span></div>
 <div class="sc" data-s="4" data-b="chrome"><div class="bar top">defter.ugrakjournal.com <span style="margin-left:auto;padding-right:10px;font-size:16px">⋮</span></div><div class="pad app"><div class="mini-card"><img src="/g/safranbolu-carsi-g.webp" alt=""><div><b>Safranbolu Journal</b></div></div></div>
  <div class="menu3"><div>{T("Yeni sekme","New tab")}</div><div>{T("Yer işaretleri","Bookmarks")}</div><div class="hl">{T("Ana ekrana ekle","Add to home screen")}</div><div>{T("Ayarlar","Settings")}</div></div>
  <span class="tap" style="left:91%;top:7%"></span></div>
@@ -105,7 +107,7 @@ ADIMLAR = {
   ("Shopier'de öde", "\"Ödemeye geç\" seni Shopier'in güvenli ödeme sayfasına götürür. Kart bilgin Shopier'de kalır, bize iletilmez."),
   ("Kodun ekranda ve e-postanda", "Ödeme tamamlandığında kişisel kodun ekranda görünür. Kod ayrıca siparişte yazdığın e-posta adresine gönderilir. E-postayı göremezsen gereksiz (spam) klasörüne bak; koduna ulaşamazsan bize yaz, hemen yardımcı olalım."),
   ("E-postadaki düğmeye dokun", "Telefonunda e-postayı aç ve \"Defterini aç\" düğmesine dokun."),
-  ("Ana ekrana ekle", "<span data-only=\"safari\">Safari'de alttaki Paylaş düğmesine (kare ve yukarı ok) dokun, listeden \"Ana Ekrana Ekle\"yi seç.</span><span data-only=\"chrome\">Chrome'da sağ üstteki üç noktaya (⋮) dokun, \"Ana ekrana ekle\"yi ya da \"Uygulamayı yükle\"yi seç.</span>"),
+  ("Ana ekrana ekle", "<span data-only=\"safari\">Safari'de adres çubuğundaki menü simgesine (üç çizgi) dokun, \"Paylaş\"ı seç, Paylaş simgesini (kare ve yukarı ok) doğrudan görüyorsan ona dokunman yeter. Listeden \"Ana Ekrana Ekle\"yi seç, \"Web Uygulaması Olarak Aç\" görünüyorsa açık olsun, sonra \"Ekle\"ye dokun.</span><span data-only=\"chrome\">Chrome'da sağ üstteki üç noktaya (⋮) dokun, \"Ana ekrana ekle\"yi ya da \"Uygulamayı yükle\"yi seç.</span>"),
   ("Ana ekrandaki simgeye dokun", "Defter artık bir uygulama gibi ana ekranında."),
   ("Kodunu gir, defterin açılsın", "Kodu bir kez girersin. İlk açılıştan sonra defter internetsiz de çalışır; en fazla 2 cihazda kullanabilirsin."),
  ],
@@ -114,7 +116,7 @@ ADIMLAR = {
   ("Pay on Shopier", "\"Checkout\" takes you to Shopier's secure payment page. Your card details stay with Shopier; we never see them."),
   ("Your code: on screen and by email", "When payment is complete, your personal code appears on screen. It is also sent to the email address you gave at checkout. If you can't see the email, check your spam folder; if you still can't find your code, write to us and we'll help right away."),
   ("Tap the button in the email", "Open the email on your phone and tap \"Open your journal\"."),
-  ("Add it to your home screen", "<span data-only=\"safari\">In Safari, tap the Share button at the bottom (square with an up arrow) and choose \"Add to Home Screen\".</span><span data-only=\"chrome\">In Chrome, tap the three dots (⋮) at the top right and choose \"Add to home screen\" or \"Install app\".</span>"),
+  ("Add it to your home screen", "<span data-only=\"safari\">In Safari, tap the menu icon (three lines) in the address bar and choose \"Share\". If you can see the Share icon (square with an up arrow), just tap that. Then choose \"Add to Home Screen\", make sure \"Open as Web App\" is on if shown, and tap \"Add\".</span><span data-only=\"chrome\">In Chrome, tap the three dots (⋮) at the top right and choose \"Add to home screen\" or \"Install app\".</span>"),
   ("Tap the new icon", "The journal now sits on your home screen like an app."),
   ("Enter your code and open it", "You enter the code once. After the first load the journal works offline too, on up to 2 devices."),
  ],

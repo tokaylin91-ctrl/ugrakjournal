@@ -10,7 +10,7 @@ SITE = 'https://ugrakjournal.com'
 BUGUN = os.environ.get('BUGUN', '2026-12-19')
 # İlk yayın ve son içerik değişikliği: sayfa yeniden üretilince tarihler kaymasın. Yazılmayan şehir BUGUN'ü alır.
 ILK = {'amasra': '2026-12-20', 'safranbolu': '2026-12-21'}
-SON = {'safranbolu': '2026-12-21', 'sinop': '2026-12-25', 'amasra': '2026-12-25', 'galata': '2026-12-25'}
+SON = {'safranbolu': '2026-12-21', 'sinop': '2026-12-25', 'kapadokya': '2026-12-25', 'amasra': '2026-12-25', 'galata': '2026-12-25'}
 FIYAT = '490 TL'  # 31 Mart'a kadar (Aylin onayı, 18 Ara); 790 betiği bu sayfalara konmaz
 
 SEHIR = {

@@ -27,6 +27,8 @@ SEHIR = {
    ugs=None, sehir_sayfa=None, harita='saraybosna-bir-gunde-harita.webp', hw=(1109, 781), kardes=None),
  'efes': dict(ad=('Efes', 'Ephesus'), tr='/sehirler/efes/bir-gunde/', en='/en/cities/ephesus/one-day/',
    ugs=None, sehir_sayfa=None, harita='efes-bir-gunde-harita.webp', hw=(1400, 933), kardes=None),
+ 'antalya': dict(ad=('Antalya', 'Antalya'), tr='/sehirler/antalya/bir-gunde/', en='/en/cities/antalya/one-day/',
+   ugs=None, sehir_sayfa=None, harita='antalya-bir-gunde-harita.webp', hw=(1400, 1576), kardes=None),
  'sinop': dict(ad=('Sinop', 'Sinop'), tr='/sehirler/sinop/bir-gunde/', en='/en/cities/sinop/one-day/',
    ugs='sinop', sehir_sayfa=('/sehirler/sinop/', '/en/cities/sinop/'),
    harita='sinop-bir-gunde-harita-2.webp', hw=(1400, 473), kardes=None),

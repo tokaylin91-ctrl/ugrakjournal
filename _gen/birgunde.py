@@ -8,6 +8,9 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARAMA = os.environ.get('ARAMA', '/mnt/project-files/arama')
 SITE = 'https://ugrakjournal.com'
 BUGUN = os.environ.get('BUGUN', '2026-12-19')
+# İlk yayın ve son içerik değişikliği: sayfa yeniden üretilince tarihler kaymasın. Yazılmayan şehir BUGUN'ü alır.
+ILK = {'amasra': '2026-12-20', 'safranbolu': '2026-12-21'}
+SON = {'safranbolu': '2026-12-21', 'sinop': '2026-12-25', 'amasra': '2026-12-25', 'galata': '2026-12-25'}
 FIYAT = '490 TL'  # 31 Mart'a kadar (Aylin onayı, 18 Ara); 790 betiği bu sayfalara konmaz
 
 SEHIR = {
@@ -24,7 +27,7 @@ SEHIR = {
    ugs=None, sehir_sayfa=None, harita='saraybosna-bir-gunde-harita.webp', hw=(1109, 781), kardes=None),
  'sinop': dict(ad=('Sinop', 'Sinop'), tr='/sehirler/sinop/bir-gunde/', en='/en/cities/sinop/one-day/',
    ugs='sinop', sehir_sayfa=('/sehirler/sinop/', '/en/cities/sinop/'),
-   harita='sinop-bir-gunde-harita.webp', hw=(1400, 473), kardes=None),
+   harita='sinop-bir-gunde-harita-2.webp', hw=(1400, 473), kardes=None),
  'amasra': dict(ad=('Amasra', 'Amasra'), tr='/sehirler/amasra/bir-gunde/', en='/en/cities/amasra/one-day/',
    ugs='amasra', sehir_sayfa=('/sehirler/amasra/', '/en/cities/amasra/'),
    harita='amasra-bir-gunde-harita.webp', hw=(1400, 1592), kardes=None),
@@ -33,7 +36,7 @@ SEHIR = {
    harita=('safranbolu-bir-gunde-harita.webp', 'safranbolu-bir-gunde-harita-en.webp'), hw=(1400, 1083), kardes=None),
 }
 # Duraktan bir sonrakine yürüme (m). Galata: uygulamanın rota/yol.json'u; Sultanahmet: rota çizgisinden, 3,74 km'ye ölçekli;
-# Saraybosna: OSM yaya ağı (rota-olc.py v2 sırası, 2,59 km). Kapadokya: mesafe verilmez (metin kuralı).
+# Sinop: OSM yaya ağı (3,5 km); Saraybosna: OSM yaya ağı (rota-olc.py v2 sırası, 2,59 km). Kapadokya: mesafe verilmez (metin kuralı).
 MESAFE = {}
 
 def esc(s): return html.escape(s, quote=True)
@@ -308,7 +311,7 @@ def jsonld(P, sehir, dil):
             "includesAttraction": [{"@type": "TouristAttraction", "name": re.sub(r'\*+', '', a), "description": ilk_cumle(m),
                                     "url": url + '#durak-%d' % n} for n, a, m in P['duraklar']]}
     art = {"@type": "Article", "@id": url + "#article", "headline": P['title'].replace(' · Uğrak', ''), "description": P['desc'],
-           "inLanguage": dil, "datePublished": BUGUN, "dateModified": BUGUN, "url": url,
+           "inLanguage": dil, "datePublished": ILK.get(sehir, BUGUN), "dateModified": SON.get(sehir, BUGUN), "url": url,
            "image": SITE + "/sehirler/img/" + P['harita'],
            "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "about": dest}
     faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', a).replace('**', '')}} for q, a in P['sss']]}

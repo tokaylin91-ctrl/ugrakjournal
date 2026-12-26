@@ -22,7 +22,7 @@
 .ua-sh .btn{min-height:44px;padding:0 14px;font-size:14.5px;justify-content:center}
 .ua-sh .r{font-size:14.5px;min-height:24px}
 @media(max-width:1080px){.ua-sh{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.ua{grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start}.ua-ic{width:84px;height:84px;border-radius:19px}.ua .ua-bt{grid-column:1/-1;margin-top:4px}.ua-bt>*{flex:1 1 100%;justify-content:center}.ua .alt{font-size:15.5px}
+@media(max-width:700px){.ua-bilgi{flex-direction:column;gap:7px}.ua{grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start}.ua-ic{width:84px;height:84px;border-radius:19px}.ua .ua-bt{grid-column:1/-1;margin-top:4px}.ua-bt>*{flex:1 1 100%;justify-content:center}.ua .alt{font-size:15.5px}
  .ua-ek{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.ua-ek img{width:212px}
  .ua-sh{grid-template-columns:1fr}.ua-sh article{display:grid;grid-template-columns:112px minmax(0,1fr)}.ua-sh img{height:100%;aspect-ratio:auto}}
 /* ana sayfa: beş şehir kartı tek sırada */

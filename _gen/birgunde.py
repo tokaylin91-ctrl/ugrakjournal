@@ -11,7 +11,9 @@ BUGUN = os.environ.get('BUGUN', '2026-12-19')
 # İlk yayın ve son içerik değişikliği: sayfa yeniden üretilince tarihler kaymasın. Yazılmayan şehir BUGUN'ü alır.
 ILK = {'amasra': '2026-12-20', 'safranbolu': '2026-12-21'}
 SON = {'safranbolu': '2026-12-21', 'sinop': '2026-12-25', 'kapadokya': '2026-12-25', 'amasra': '2026-12-25', 'galata': '2026-12-25'}
-FIYAT = '490 TL'  # 31 Mart'a kadar (Aylin onayı, 18 Ara); 790 betiği bu sayfalara konmaz
+# Satış yalnız App Store'dan (Aylin, 26 Ara): düğme metni /appstore.js içindeki LINK dolunca kendiliğinden değişir
+APP = ('<a class="btn ghost" data-app data-acik="App Store\'dan indir" href="/uygulama/">Yakında App Store\'da</a>',
+       '<a class="btn ghost" data-app data-acik="Download on the App Store" href="/en/app/">Coming soon to the App Store</a>')
 
 SEHIR = {
  'galata': dict(ad=('Galata', 'Galata'), tr='/sehirler/galata/bir-gunde/', en='/en/cities/galata/one-day/',
@@ -235,11 +237,7 @@ def cta_satiri(s, dene, C, en):
         if mm:
             parcalar.append('<a class="btn" href="%s">%s</a>' % (esc(dene_url(mm.group(2))), esc(mm.group(1)))); continue
         if re.match(r'^(Sepete ekle|Add to basket|.+ defterini al\b|Get the .+ Journal\b)', t):
-            if C['ugs']:
-                etiket = re.split(r'\s+[—–-]\s+', t)[0].strip()
-                if re.match(r'^(Sepete ekle|Add to basket)', etiket): etiket = 'Sepete ekle' if not en else 'Add to cart'
-                parcalar.append('<span class="pr">%s</span><button class="btn" type="button" data-ugs="%s">%s</button>'
-                                % (FIYAT, C['ugs'], esc(etiket)))
+            if C['ugs']: parcalar.append(APP[1 if en else 0])
             continue
         parcalar.append('<a class="btn" href="%s">%s</a>' % (esc(dene), esc(t)))
     return '<div class="quick">%s</div>' % ''.join(parcalar)
@@ -372,7 +370,7 @@ def yaz(sehir, dil):
             % (crumb, 'Gezi planı · 1 günde' if not en else 'Day plan · one day', satir_ici(P['h1']), satir_ici(P['alt']),
                P['ust_dene'], ''.join('<p class="lede">%s</p>' % l for l in P['lede']), P['guncel'],
                '\n'.join(P['govde']), kardes, sehir_l))
-    scripts = '\n<script src="/sepet.js?v=17" defer></script>\n<script src="/k.js?v=3" defer></script>\n</body>\n</html>\n'
+    scripts = '\n<script src="/appstore.js?v=1" defer></script>\n<script src="/k.js?v=3" defer></script>\n</body>\n</html>\n'
     out = head + ust + main + '\n' + footer + scripts
     hedef = os.path.join(KOK, P['yol'].strip('/'), 'index.html')
     os.makedirs(os.path.dirname(hedef), exist_ok=True)

@@ -1,0 +1,31 @@
+/* Uğrak uygulaması tanıtım parçaları (/uygulama/, /en/app/, ana sayfa) */
+.ua{display:grid;grid-template-columns:132px minmax(0,1fr);gap:26px;align-items:center;padding:26px 0 6px}
+.ua-ic{width:132px;height:132px;border-radius:30px;box-shadow:0 14px 30px -16px rgba(67,23,15,.6)}
+.ua h1,.ua h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0}
+.ua .alt{margin:8px 0 0;font-size:17px;color:#4A3A31}
+.ua-bt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.ua-dur{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--deri);color:#fff;font:600 15.5px/1 var(--sans);text-decoration:none}
+.prose .ua-bilgi,.ua-bilgi{padding-left:0}.prose .ua-bilgi li{margin:0}
+.ua-dur:not([href]){background:transparent;color:var(--deri);box-shadow:inset 0 0 0 1.5px var(--altin)}
+.lede+.steps{margin-top:18px}
+.ua-bilgi{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding-block:14px;border-block:1px solid var(--cizgi);list-style:none;font-size:15px;color:#4A3A31}
+.ua-ne{margin:26px 0 0!important;font:600 13px/1.4 var(--sans);letter-spacing:.04em;color:var(--kiremit)}.ua-ne:not([hidden])+.ua-bilgi{margin-top:8px}
+.ua-bilgi b{color:var(--grav)}
+.ua-ek{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin:26px 0 0;padding:0 0 14px;-webkit-overflow-scrolling:touch}
+.ua-ek img{flex:none;width:236px;height:auto;aspect-ratio:600/1304;border-radius:20px;border:1px solid var(--cizgi);scroll-snap-align:start}
+.ua-ek:focus-visible{outline:3px solid var(--kiremit);outline-offset:4px;border-radius:20px}
+.ua-sh{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:20px}
+.ua-sh article{display:flex;flex-direction:column;background:var(--kagit);border:1px solid var(--cizgi);border-radius:18px;overflow:hidden}
+.ua-sh img{width:100%;aspect-ratio:3/2;height:auto;object-fit:cover;mix-blend-mode:multiply}
+.ua-sh div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ua-sh h3{font-size:22px;margin:0}
+.ua-sh p{font-size:15px;line-height:1.45;color:#4A3A31;margin:0 0 auto}
+.ua-sh .btn{min-height:44px;padding:0 14px;font-size:14.5px;justify-content:center}
+.ua-sh .r{font-size:14.5px;min-height:24px}
+@media(max-width:1080px){.ua-sh{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.ua-bilgi{flex-direction:column;gap:7px}.ua{grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start}.ua-ic{width:84px;height:84px;border-radius:19px}.ua .ua-bt{grid-column:1/-1;margin-top:4px}.ua-bt>*{flex:1 1 100%;justify-content:center}.ua .alt{font-size:15.5px}
+ .ua-ek{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.ua-ek img{width:212px}
+ .ua-sh{grid-template-columns:1fr}.ua-sh article{display:grid;grid-template-columns:112px minmax(0,1fr)}.ua-sh img{height:100%;aspect-ratio:auto}}
+/* ana sayfa: beş şehir kartı tek sırada */
+@media(min-width:1101px){.cities{grid-template-columns:repeat(5,1fr)!important;gap:14px!important}.city .body{padding:20px 18px 22px!important}}
+.city .price b{font-size:21px!important;white-space:nowrap}

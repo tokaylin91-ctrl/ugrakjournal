@@ -43,6 +43,8 @@ SEHIR = {
    ugs=None, sehir_sayfa=None, harita='amasya-bir-gunde-harita.webp', hw=(1400, 1054), kardes=None),
  'bodrum': dict(ad=('Bodrum', 'Bodrum'), tr='/sehirler/bodrum/bir-gunde/', en='/en/cities/bodrum/one-day/',
    ugs=None, sehir_sayfa=None, harita='bodrum-bir-gunde-harita.webp', hw=(1400, 1107), kardes=None),
+ 'kas': dict(ad=('Kaş', 'Kaş'), tr='/sehirler/kas/bir-gunde/', en='/en/cities/kas/one-day/',
+   ugs=None, sehir_sayfa=None, harita='kas-bir-gunde-harita.webp', hw=(1400, 1241), kardes=None),
  'edirne': dict(ad=('Edirne', 'Edirne'), tr='/sehirler/edirne/bir-gunde/', en='/en/cities/edirne/one-day/',
   ugs=None, sehir_sayfa=None, harita='edirne-bir-gunde-harita.webp', hw=(1400, 3239), kardes=None),
  'sinop': dict(ad=('Sinop', 'Sinop'), tr='/sehirler/sinop/bir-gunde/', en='/en/cities/sinop/one-day/',

@@ -39,6 +39,8 @@ SEHIR = {
    ugs=None, sehir_sayfa=None, harita='bursa-bir-gunde-harita.webp', hw=(1400, 617), kardes=None),
  'gaziantep': dict(ad=('Gaziantep', 'Gaziantep'), tr='/sehirler/gaziantep/bir-gunde/', en='/en/cities/gaziantep/one-day/',
    ugs=None, sehir_sayfa=None, harita='gaziantep-bir-gunde-harita.webp', hw=(1400, 950), kardes=None),
+ 'edirne': dict(ad=('Edirne', 'Edirne'), tr='/sehirler/edirne/bir-gunde/', en='/en/cities/edirne/one-day/',
+  ugs=None, sehir_sayfa=None, harita='edirne-bir-gunde-harita.webp', hw=(1400, 3239), kardes=None),
  'sinop': dict(ad=('Sinop', 'Sinop'), tr='/sehirler/sinop/bir-gunde/', en='/en/cities/sinop/one-day/',
    ugs='sinop', sehir_sayfa=('/sehirler/sinop/', '/en/cities/sinop/'),
    harita='sinop-bir-gunde-harita-2.webp', hw=(1400, 473), kardes=None),
@@ -261,9 +263,9 @@ def harita_fig(img, hw, ad, en, sehir, not_=''):
         atif = ('geoBoundaries (CC BY 4.0) · ' if True else '') + atif
     if not_:
         atif = satir_ici(not_.rstrip('.'))
-    return ('<figure class="rota-harita"><img src="/sehirler/img/%s" alt="%s" width="%d" height="%d" loading="lazy">'
+    return ('<figure class="rota-harita%s"><img src="/sehirler/img/%s" alt="%s" width="%d" height="%d" loading="lazy">'
             '<figcaption>%s · <a href="#%s">%s</a></figcaption></figure>'
-            % (img, esc(alt), hw[0], hw[1], atif, 'duraklar' if not en else 'stops', 'Duraklara geç' if not en else 'Jump to the stops'))
+            % (' uzun' if hw[1] > 2 * hw[0] else '', img, esc(alt), hw[0], hw[1], atif, 'duraklar' if not en else 'stops', 'Duraklara geç' if not en else 'Jump to the stops'))
 
 CSS = '''<style>
 .bg-ust{max-width:760px}
@@ -281,6 +283,7 @@ CSS = '''<style>
 .kb dt:first-of-type,.kb dd:first-of-type{border-top:0}
 @media(max-width:620px){.kb{grid-template-columns:1fr}.kb dd{border-top:0;padding-top:0}}
 .rota-harita{margin:26px 0 0;background:var(--kagit);border:1px solid var(--cizgi);border-radius:20px;overflow:hidden}
+.rota-harita.uzun{max-width:460px;margin-left:auto;margin-right:auto}
 .rota-harita img{width:100%;height:auto;display:block}
 .rota-harita figcaption{font-size:13px;color:var(--mut);padding:8px 14px}
 .durak{padding:18px 0;border-top:1px solid var(--cizgi);scroll-margin-top:90px}

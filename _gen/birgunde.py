@@ -39,6 +39,8 @@ SEHIR = {
    ugs=None, sehir_sayfa=None, harita='bursa-bir-gunde-harita.webp', hw=(1400, 617), kardes=None),
  'gaziantep': dict(ad=('Gaziantep', 'Gaziantep'), tr='/sehirler/gaziantep/bir-gunde/', en='/en/cities/gaziantep/one-day/',
    ugs=None, sehir_sayfa=None, harita='gaziantep-bir-gunde-harita.webp', hw=(1400, 950), kardes=None),
+ 'amasya': dict(ad=('Amasya', 'Amasya'), tr='/sehirler/amasya/bir-gunde/', en='/en/cities/amasya/one-day/',
+   ugs=None, sehir_sayfa=None, harita='amasya-bir-gunde-harita.webp', hw=(1400, 1054), kardes=None),
  'edirne': dict(ad=('Edirne', 'Edirne'), tr='/sehirler/edirne/bir-gunde/', en='/en/cities/edirne/one-day/',
   ugs=None, sehir_sayfa=None, harita='edirne-bir-gunde-harita.webp', hw=(1400, 3239), kardes=None),
  'sinop': dict(ad=('Sinop', 'Sinop'), tr='/sehirler/sinop/bir-gunde/', en='/en/cities/sinop/one-day/',

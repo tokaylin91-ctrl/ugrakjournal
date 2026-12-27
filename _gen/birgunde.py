@@ -260,7 +260,7 @@ def harita_fig(img, hw, ad, en, sehir, not_=''):
             % (' uzun' if hw[1] > 1.1 * hw[0] else '', img, esc(alt), hw[0], hw[1], atif, 'duraklar' if not en else 'stops', 'Duraklara geç' if not en else 'Jump to the stops'))
 
 # Görünüş: sehirler/bir-gunde.css (Uğrak tasarım dili, Aylin onayı 27 Ara 2026). Harita, iz ve gravür: birgunde_harita.py
-CSS = '<link rel="stylesheet" href="/sehirler/bir-gunde.css?v=2">'
+CSS = '<link rel="stylesheet" href="/sehirler/bir-gunde.css?v=3">'
 CIZIM = json.load(open(os.path.join(KOK, '_gen', 'birgunde-cizim.json')))
 ROTA = json.load(open(os.path.join(KOK, '_gen', 'birgunde-rota.json')))
 GRAVUR = {'sinop': ('Sinop Kalesi burcu', 'A tower of Sinop Fortress'), 'amasra': ('Kemere Köprüsü', 'Kemere Bridge'), 'galata': ('Sokağın ucunda Galata Kulesi', 'Galata Tower at the end of a street'),
@@ -345,7 +345,7 @@ def yaz(sehir, dil):
             '<link rel="canonical" href="%s"><link rel="alternate" hreflang="tr" href="%s"><link rel="alternate" hreflang="en" href="%s"><link rel="alternate" hreflang="x-default" href="%s">\n'
             '<meta property="og:type" content="article"><meta property="og:url" content="%s"><meta property="og:title" content="%s">\n'
             '<meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:locale" content="%s">\n'
-            '<meta name="theme-color" content="#5E2318">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+            '<meta name="theme-color" content="#702F36">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
             '<link rel="stylesheet" href="/site.css?v=7">\n%s\n%s\n</head>'
             % (dil, esc(P['title']), esc(P['desc']), url, trurl, enurl, trurl, url, esc(P['title']), esc(P['desc']), og,
                'en_GB' if en else 'tr_TR', CSS, jsonld(P, sehir, dil)))
@@ -373,6 +373,7 @@ def yaz(sehir, dil):
                P['ust_dene'], ''.join('<p class="lede">%s</p>' % l for l in P['lede']), P['guncel'],
                '\n'.join(P['govde']), kardes, sehir_l))
     scripts = '\n<script src="/appstore.js?v=1" defer></script>\n<script src="/k.js?v=3" defer></script>\n</body>\n</html>\n'
+    ust = ust.replace("/logo-kiremit.png", "/logo-bordo.png")                         # ekran bordosu (1.0 uygulamasıyla aynı)
     out = head + kivir(ust + main + '\n' + footer) + scripts
     hedef = os.path.join(KOK, P['yol'].strip('/'), 'index.html')
     os.makedirs(os.path.dirname(hedef), exist_ok=True)

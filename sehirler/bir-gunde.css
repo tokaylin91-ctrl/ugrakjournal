@@ -5,10 +5,10 @@
 @font-face{font-family:'Libre Franklin';font-weight:400;font-display:swap;src:url(/sehirler/yazi/libre-franklin-latin-400-normal.woff2) format('woff2');unicode-range:U+0-11D,U+120-12F,U+131-15D,U+160-2AF,U+2000-206F}
 @font-face{font-family:'Libre Franklin';font-weight:400;font-display:swap;src:url(/sehirler/yazi/libre-franklin-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+11E-11F,U+130,U+15E-15F}
 /* Uğrak tasarım dili: "1 günde" sayfaları. _gen/birgunde.py sayfalara bağlar. */
-:root{--krem:#F6EDDC;--kagit:#F6EDDC;--grav:#231A16;--mut:#6B5B50;--cizgi:#D9CBB5;--sans:'Libre Franklin',system-ui,sans-serif}
+:root{--deri:#702F36;--deri2:#6E2F36;--krem:#F5EDDC;--kagit:#F5EDDC;--grav:#231A16;--mut:#6B5B50;--cizgi:#D9CBB5;--sans:'Libre Franklin',system-ui,sans-serif}
 body{font:400 19px/1.55 var(--serif)}
 strong,b{font-weight:500;color:var(--deri)}
-header{background:#F6EDDCf2}
+header{background:#F5EDDCf2}
 .nav nav a,.menu summary,.nav .lang{font-weight:400;border:0;border-radius:0;color:var(--grav)}
 .nav nav a:hover,.nav nav a[aria-current]{color:var(--deri);text-decoration:underline;text-underline-offset:7px}
 .nav .btn{background:none;color:var(--deri);padding:0 6px;font:400 15px/1 var(--sans)}

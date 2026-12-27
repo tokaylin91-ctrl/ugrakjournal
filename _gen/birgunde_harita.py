@@ -9,7 +9,7 @@ B = os.path.dirname(os.path.abspath(__file__)); IMG = os.path.join(B, '..', 'seh
 ONB = os.environ.get('OSM_ONBELLEK', '/tmp/w/osm'); YAZI = os.environ.get('YAZI', '/tmp/w/bg/')
 ROTA = json.load(open(B + '/birgunde-rota.json'))
 AYAR = json.load(open(B + '/birgunde-harita-ayar.json')) if os.path.exists(B + '/birgunde-harita-ayar.json') else {}
-KREM, BORDO, MUR, CIZ, KEN, BINA, BKEN = '#F6EDDC', '#5E2318', '#231A16', '#C9BBA3', '#B9A98F', '#EADFCB', '#C9BBA3'
+KREM, BORDO, MUR, CIZ, KEN, BINA, BKEN = '#F5EDDC', '#702F36', '#231A16', '#C9BBA3', '#B9A98F', '#EADFCB', '#C9BBA3'
 MY = 110540
 KAL = {'motorway': 11, 'trunk': 11, 'primary': 10, 'secondary': 9, 'tertiary': 8, 'residential': 6, 'unclassified': 6, 'living_street': 5.5, 'pedestrian': 7, 'service': 3.6, 'footway': 2.6, 'path': 2.2, 'steps': 3, 'track': 3}
 

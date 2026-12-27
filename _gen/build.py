@@ -94,7 +94,7 @@ def bas(dil, baslik, aciklama, yol, karsi=None, ld=None, gorsel_url='/og-ugrak.j
 <link rel="canonical" href="{can}">{alt}
 <meta property="og:type" content="website"><meta property="og:url" content="{can}"><meta property="og:title" content="{E(baslik)}">
 <meta property="og:description" content="{E(aciklama)}"><meta property="og:image" content="{SITE}{gorsel_url}"><meta property="og:locale" content="{'tr_TR' if dil=='tr' else 'en_GB'}">
-<meta name="theme-color" content="#5E2318">
+<meta name="theme-color" content="#702F36">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -119,7 +119,7 @@ def ust(dil, aktif, karsi_url):
     serit = ('<a class="tstrip prn" href="/magaza/"><b>TANIŞMA FİYATI</b> <span class="geri" data-dil="tr"></span><small class="ts2">Şehir defterleri 10 Aralık 2026 saat 23.59\'a kadar 390 TL · 11 Aralık 2026\'dan itibaren 790 TL · <u>Mağazaya git</u></small></a>' if dil == 'tr'
              else '<a class="tstrip prn" href="/en/#journals"><b>LAUNCH PRICE</b> <span class="geri" data-dil="en"></span><small class="ts2">City journals 390 TL until 23:59 on 10 December 2026 · 490 TL from 11 December (New Year price) 2026 · <u>See journals</u></small></a>')
     return serit + f'''<header><div class="wrap nav">
- <a class="logo" href="{ana}" aria-label="Uğrak"><img src="/logo-kiremit.png" alt="Uğrak" width="72" height="32"></a>
+ <a class="logo" href="{ana}" aria-label="Uğrak"><img src="/logo-bordo.png" alt="Uğrak" width="72" height="32"></a>
  <nav aria-label="{"Ana menü" if dil=="tr" else "Main menu"}">{linkler}</nav>
  {dil_l}{btn}
  <details class="menu"><summary>{"Menü" if dil=="tr" else "Menu"}</summary><div>{mobil}</div></details>
@@ -148,7 +148,7 @@ def alt(dil):
 FIYAT_JS = '''<script>(function(){var B=new Date('2026-12-10T23:59:59+03:00').getTime();function g(){var k=B-Date.now();document.querySelectorAll('.geri').forEach(function(e){if(k<=0){e.textContent='';return}var d=Math.floor(k/864e5),h=Math.floor(k%864e5/36e5),m=Math.floor(k%36e5/6e4);e.textContent=e.getAttribute('data-dil')==='en'?('ends in '+(d?d+'d ':'')+h+'h '+m+'m'):('bitmesine '+(d?d+' gün ':'')+h+' sa '+m+' dk')})}g();setInterval(g,30000)})();</script><script>(function(){var d=new Date();if(d>=new Date('2027-01-01T00:00:00+03:00')){document.querySelectorAll('.pr').forEach(function(e){e.textContent='790 TL'});document.querySelectorAll('.hept').forEach(function(e){e.textContent='3.160 TL'});document.documentElement.classList.add('fiyat-son');document.querySelectorAll('.prn').forEach(function(e){e.remove()})}})();</script>'''
 
 def son(dil, sepet=False):
-    s = '<script src="/sepet.js?v=13" defer></script>' if sepet else ''
+    s = '<script src="/sepet.js?v=14" defer></script>' if sepet else ''
     return alt(dil) + FIYAT_JS + s + '\n</body>\n</html>\n'
 
 # ---------- şehir sayfası ----------
@@ -493,7 +493,7 @@ def magaza():
                 + f'<div class="row"><span class="{fcls}">{fiyat}</span><button class="btn" type="button" data-ugs="{key}">Sepete ekle</button></div></div></article>')
     sehir = ''.join(kart(c, SEHIR[c]['gravur'], f"{SEHIR[c]['ad'][0]} Journal", SEHIR[c]['kart'][0], '390 TL', 'pr', f'/sehirler/{c}/') for c in SEHIR)
     def pdfkart(img, ad, alt, pid, fiyat='99 TL'):
-        return (f'<article class="prod"><img src="/{img}" alt="" loading="lazy" width="900" height="600"><div><span class="tbadge" style="align-self:flex-start;background:#fff;color:#5E2318;border:1.5px dashed #5E2318">PDF · uygulama değil</span><h3><a href="/dijital/#pdf">{E(ad)}</a></h3><p>{E(alt)}</p>'
+        return (f'<article class="prod"><img src="/{img}" alt="" loading="lazy" width="900" height="600"><div><span class="tbadge" style="align-self:flex-start;background:#fff;color:#702F36;border:1.5px dashed #702F36">PDF · uygulama değil</span><h3><a href="/dijital/#pdf">{E(ad)}</a></h3><p>{E(alt)}</p>'
                 + f'<div class="row"><span class="fy">{fiyat} <small style="font:600 13px var(--sans,sans-serif);letter-spacing:.04em">· PDF</small></span><a class="btn" href="https://www.shopier.com/ugrakjournal/{pid}" target="_blank" rel="noopener">PDF\'i al</a></div></div></article>')
     pdfler = (pdfkart('dijital/kelime-a4-0.webp', "Martı'yla İlk Kelimeler · İngilizce", 'PDF · 7–8 yaş · 24 İngilizce kelime, 9 oyun.', '52785283') +
               pdfkart('dijital/sehir-a4-0.webp', "Martı'yla Şehrini Keşfet", 'PDF · 7–8 yaş · sokakta 6 küçük keşif.', '52785296') +
@@ -507,13 +507,13 @@ def magaza():
 <div class="shopgrid">{sehir}</div><div class="hep"><button class="btn ghost" type="button" data-ugs-hep="sinop,amasra,kapadokya,safranbolu">4 şehir defterini birlikte seç</button><small>4 ayrı defter · toplam <span class="hept">1.560 TL</span></small></div><p class="note prn" style="margin-top:10px">Şehir defterlerinde tanışma fiyatı; 11 Aralık'tan itibaren 490 TL (yeni yıl fiyatı).</p>
 <h2 id="marti">Uğrak Çocuk · Martı'nın Defterleri <small style="font:500 15px/1 var(--sans);color:var(--mut)">· Türkçe</small></h2>
 <div class="shopgrid">{marti}</div>
-<h3 style="margin:30px 0 8px;font:500 22px/1.2 var(--serif,serif)">Yazdırılabilir PDF defterler</h3><div style="border:2px dashed #5E2318;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.5;color:#3a2d25"><b style="color:#5E2318">Bunlar ayrı satın alınır.</b> PDF defterler kodla açılan dijital defterlerden (şehir defterleri ve Merak Defterleri) farklıdır: sepete eklenmez, Shopier'de ayrı ödenir ve en geç 1 iş günü içinde e-postana gelir. A4 kâğıda yazdırılıp kalemle doldurulur; tıklanan, açılan bir şey yoktur. Her sayfada adın soyadın ve sipariş numaran yarı saydam filigran olarak yer alır.</div>
+<h3 style="margin:30px 0 8px;font:500 22px/1.2 var(--serif,serif)">Yazdırılabilir PDF defterler</h3><div style="border:2px dashed #702F36;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.5;color:#3a2d25"><b style="color:#702F36">Bunlar ayrı satın alınır.</b> PDF defterler kodla açılan dijital defterlerden (şehir defterleri ve Merak Defterleri) farklıdır: sepete eklenmez, Shopier'de ayrı ödenir ve en geç 1 iş günü içinde e-postana gelir. A4 kâğıda yazdırılıp kalemle doldurulur; tıklanan, açılan bir şey yoktur. Her sayfada adın soyadın ve sipariş numaran yarı saydam filigran olarak yer alır.</div>
 <div class="shopgrid">{pdfler}</div>
 <div class="box" style="margin-top:34px"><b>Hediye mi alıyorsun?</b> Her defter tek kişiliktir. Hediye etmek istediğin kişi için ayrı bir defter al, kodunu açmadan ona gönder.<br><br><b>Tur, gezi grubu, okul ya da kurum için toplu alım mı düşünüyorsun?</b> Bize yaz, sana özel paket hazırlayalım: <a href="https://wa.me/905468466288?text=Merhaba%2C%20toplu%20U%C4%9Frak%20defteri%20almak%20istiyoruz%20(tur%20%2F%20grup%20%2F%20kurum).">WhatsApp</a> · satis@ugrakjournal.com<br><br><b>Birden fazla farklı defter mi?</b> Hepsini sepete ekle, tek ödeme yaparsın. Şehir defterlerin tek kodla açılır; Martı çocuk defterlerinin kodu ayrıdır. Kart bilgin Shopier'in güvenli sayfasında girilir, bize iletilmez. Kod en fazla 2 cihazda çalışır. <a href="/yardim/">Sık sorulanlar</a></div>'''
     sabit('tr', 'magaza/index.html', 'en/index.html', '/magaza/', 'Mağaza: Dijital şehir defterleri ve çocuk defterleri · Uğrak',
           'Sinop, Amasra, Kapadokya ve Safranbolu dijital şehir defterleri ile Martı çocuk defterleri. Sepete ekle, Shopier ile tek ödeme, kod hemen.',
           'Mağaza', gov, None, genis=True)
-    p = os.path.join(KOK, 'magaza/index.html'); h = open(p).read().replace(FIYAT_JS, FIYAT_JS + '<script src="/sepet.js?v=13" defer></script>', 1); open(p, 'w').write(h)
+    p = os.path.join(KOK, 'magaza/index.html'); h = open(p).read().replace(FIYAT_JS, FIYAT_JS + '<script src="/sepet.js?v=14" defer></script>', 1); open(p, 'w').write(h)
 
 # ---------- sitemap / robots ----------
 def sitemap():

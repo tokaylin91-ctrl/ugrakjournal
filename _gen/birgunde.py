@@ -345,7 +345,7 @@ def yaz(sehir, dil):
             '<link rel="canonical" href="%s"><link rel="alternate" hreflang="tr" href="%s"><link rel="alternate" hreflang="en" href="%s"><link rel="alternate" hreflang="x-default" href="%s">\n'
             '<meta property="og:type" content="article"><meta property="og:url" content="%s"><meta property="og:title" content="%s">\n'
             '<meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:locale" content="%s">\n'
-            '<meta name="theme-color" content="#702F36">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+            '<meta name="theme-color" content="#702F36">\n<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
             '<link rel="stylesheet" href="/site.css?v=7">\n%s\n%s\n</head>'
             % (dil, esc(P['title']), esc(P['desc']), url, trurl, enurl, trurl, url, esc(P['title']), esc(P['desc']), og,
                'en_GB' if en else 'tr_TR', CSS, jsonld(P, sehir, dil)))

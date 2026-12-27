@@ -95,7 +95,9 @@ def bas(dil, baslik, aciklama, yol, karsi=None, ld=None, gorsel_url='/og-ugrak.j
 <meta property="og:type" content="website"><meta property="og:url" content="{can}"><meta property="og:title" content="{E(baslik)}">
 <meta property="og:description" content="{E(aciklama)}"><meta property="og:image" content="{SITE}{gorsel_url}"><meta property="og:locale" content="{'tr_TR' if dil=='tr' else 'en_GB'}">
 <meta name="theme-color" content="#702F36">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {FONT}
 <link rel="stylesheet" href="/site.css?v={CSSV}">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graf}, ensure_ascii=False)}</script>

@@ -51,7 +51,7 @@ CSS = r'''<style>
 .menu3 .hl{background:#fdeee6;color:var(--kiremit);font-weight:700}
 .home{background:linear-gradient(160deg,#c9b79a,#6f4a3a);padding:44px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;align-content:start}
 .home i{display:block;aspect-ratio:1;border-radius:12px;background:rgba(255,255,255,.35)}
-.home .ug{background:var(--deri) url(/favicon.svg) center/62% no-repeat;transform:scale(0);transition:transform .5s .6s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.home .ug{background:var(--deri) url(/apple-touch-icon.png) center/100% no-repeat;transform:scale(0);transition:transform .5s .6s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 0 3px rgba(255,255,255,.7)}
 .sc.on .home .ug{transform:none}
 .home small{grid-column:1/-1;text-align:center;color:#fff;margin-top:8px}
 .app{background:var(--krem)}

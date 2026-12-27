@@ -49,6 +49,8 @@ SEHIR = {
    ugs=None, sehir_sayfa=None, harita='alacati-bir-gunde-harita.webp', hw=(1400, 3383), kardes=None),
  'prag': dict(ad=('Prag', 'Prague'), tr='/sehirler/prag/bir-gunde/', en='/en/cities/prague/one-day/',
    ugs=None, sehir_sayfa=None, harita='prag-bir-gunde-harita.webp', hw=(1400, 540), kardes=None),
+ 'tiflis': dict(ad=('Tiflis', 'Tbilisi'), tr='/sehirler/tiflis/bir-gunde/', en='/en/cities/tbilisi/one-day/',
+   ugs=None, sehir_sayfa=None, harita='tiflis-bir-gunde-harita.webp', hw=(1400, 1662), kardes=None),
  'edirne': dict(ad=('Edirne', 'Edirne'), tr='/sehirler/edirne/bir-gunde/', en='/en/cities/edirne/one-day/',
   ugs=None, sehir_sayfa=None, harita='edirne-bir-gunde-harita.webp', hw=(1400, 3239), kardes=None),
  'sinop': dict(ad=('Sinop', 'Sinop'), tr='/sehirler/sinop/bir-gunde/', en='/en/cities/sinop/one-day/',

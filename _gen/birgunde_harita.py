@@ -145,11 +145,12 @@ def ciz(slug):
             d.line(p, fill=renk, width=kal, joint='curve')
             for x, y in (p[0], p[-1]): d.ellipse([x - kal / 2, y - kal / 2, x + kal / 2, y + kal / 2], fill=renk)
     r = A.get('r', 76); no = [(i + 1, list(px(q))) for i, q in enumerate(V['durak']) if q]; K = {n: list(p) for n, p in no}
-    for _ in range(120):
+    ARA = round(WS * 4.6 / 350)                              # telefonda numaralar arasında en az 4 px
+    for _ in range(400):
         for i, (a, _p) in enumerate(no):
             for c, _q in no[i + 1:]:
                 x, y = K[c][0] - K[a][0], K[c][1] - K[a][1]; u = math.hypot(x, y) or 1
-                if u < 2 * r + 12: q = (2 * r + 12 - u) / 2 / u + .001; K[a][0] -= x * q; K[a][1] -= y * q; K[c][0] += x * q; K[c][1] += y * q
+                if u < 2 * r + ARA: q = (2 * r + ARA - u) / 2 / u + .001; K[a][0] -= x * q; K[a][1] -= y * q; K[c][0] += x * q; K[c][1] += y * q
     f = ImageFont.truetype(YAZI + 'fr.ttf', round(r * 1.32))
     for n, p in no:
         if math.hypot(K[n][0] - p[0], K[n][1] - p[1]) > 26: d.line([tuple(p), tuple(K[n])], fill=BORDO, width=7); d.ellipse([p[0] - 13, p[1] - 13, p[0] + 13, p[1] + 13], fill=BORDO)

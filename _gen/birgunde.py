@@ -221,8 +221,8 @@ def bant(url, en, sehir):
     """Tek düğme: defteri çıkan şehirde kendi denemesi, ötekilerde Galata denemesi."""
     C = SEHIR[sehir]; ad = C['ad'][1 if en else 0]
     if C['ugs']: g, ek = ('Try the %s journal free' if en else '%s defterini ücretsiz dene') % ad, ''
-    else: g, ek = ('Meanwhile, try the Galata journal free' if en else 'Bu arada Galata defterini ücretsiz dene'), ('%s journal coming soon' if en else '%s defteri yakında') % ad
-    return '<a class="dene-bant" href="%s">%s</a>' % (esc(url), esc(g)) + ('<p class="yakinda">%s</p>' % esc(ek) if ek else '')
+    else: g, ek = ('Try the Galata journal free' if en else 'Galata defterini ücretsiz dene'), ('%s journal coming soon' if en else '%s defteri yakında') % ad
+    return ('<p class="yakinda">%s</p>' % esc(ek) if ek else '') + '<a class="dene-bant" href="%s">%s</a>' % (esc(url), esc(g))
 
 def cta_satiri(s, dene, C, en):
     parcalar = []
@@ -260,7 +260,7 @@ def harita_fig(img, hw, ad, en, sehir, not_=''):
             % (' uzun' if hw[1] > 1.1 * hw[0] else '', img, esc(alt), hw[0], hw[1], atif, 'duraklar' if not en else 'stops', 'Duraklara geç' if not en else 'Jump to the stops'))
 
 # Görünüş: sehirler/bir-gunde.css (Uğrak tasarım dili, Aylin onayı 27 Ara 2026). Harita, iz ve gravür: birgunde_harita.py
-CSS = '<link rel="stylesheet" href="/sehirler/bir-gunde.css?v=1">'
+CSS = '<link rel="stylesheet" href="/sehirler/bir-gunde.css?v=2">'
 CIZIM = json.load(open(os.path.join(KOK, '_gen', 'birgunde-cizim.json')))
 ROTA = json.load(open(os.path.join(KOK, '_gen', 'birgunde-rota.json')))
 GRAVUR = {'sinop': ('Sinop Kalesi burcu', 'A tower of Sinop Fortress'), 'amasra': ('Kemere Köprüsü', 'Kemere Bridge'), 'galata': ('Sokağın ucunda Galata Kulesi', 'Galata Tower at the end of a street'),

@@ -15,14 +15,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/site.css?v=8">
 <style>
-.dk{margin:44px 0 0}.dk h2{margin:0;font-size:clamp(26px,3.4vw,34px)}.dk>p{margin:4px 0 18px;color:#4A3A31}
-.dk-c{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:20px}
+body{background:#FAF6ED}main .wrap{max-width:744px}main p,main span,main a{font-family:var(--serif)}main .crumb{font-size:15px}main .ph .lede{font-size:clamp(20px,2vw,23px)}main p{font-size:19px;text-wrap:pretty}main .lede [lang=en]{display:block;margin-top:6px;text-wrap:pretty}
+.dk{margin:64px 0 0}.dk h2{margin:0;font-size:clamp(28px,3.4vw,38px)}.dk>p{margin:4px 0 20px;color:#4A3A31}
+.dk-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .dk-c a{display:block;color:inherit;text-decoration:none}
-.dk-c img{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 0 0 1px var(--cizgi)}
-.dk-c span{display:flex;align-items:center;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:64px;padding:8px 0;font:600 16.5px/1.35 var(--sans);color:var(--deri);text-decoration:underline;text-underline-offset:4px}.dk-c small{font:400 14.5px/1.35 var(--sans);color:#4A3A31}
-.dk-c a:focus-visible{outline:3px solid var(--kiremit);outline-offset:4px;border-radius:26px}
-@media(max-width:700px){.dk-c{gap:14px}.dk-c img{border-radius:18px}}
-main [lang=en]{font:italic 400 1.02em/1.5 var(--serif);color:var(--mut)}
+.dk-c img{display:block;width:100%;height:auto}
+.dk-c span{display:block;margin-top:12px;font:500 19px/1.35 var(--serif);color:var(--deri);text-decoration:underline;text-underline-offset:4px}.dk-c small{display:block;font-size:16px;margin-top:2px}
+.dk-c a:focus-visible{outline:3px solid var(--kiremit);outline-offset:4px}
+main [lang=en]{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--mut)}
+@media(max-width:700px){.dk{margin-top:48px}.dk-c{gap:14px}.dk-c span{font-size:18px}.dk-c small{font-size:15px}main .ph{padding-top:20px}}
 </style>
 </head>
 <body>
@@ -33,7 +34,7 @@ main [lang=en]{font:italic 400 1.02em/1.5 var(--serif);color:var(--mut)}
  <details class="menu"><summary>Menü</summary><div><a class="shop" href="/uygulama/">Uğrak uygulaması</a><a href="https://defter.ugrakjournal.com/">Kodun var mı? Defterini aç</a><a href="/sehirler/">Şehirler</a><a href="/dijital/">Uğrak Çocuk</a><a href="/nasil-alinir/">Nasıl çalışır</a><a href="/hakkimizda/">Hakkımızda</a><a href="/yardim/">Yardım</a><a href="/iletisim/">İletişim</a></div></details>
 </div></header>
 <main><div class="wrap narrow prose"><p class="crumb"><a href="/">Uğrak</a> / Duvar kâğıtları</p><div class="ph"><h1>Şehrini telefonuna taşı</h1>
-<p class="lede">Beş şehrin yürüyüş yolunu telefon duvar kâğıdı yaptık. Hepsini ücretsiz indirebilirsin.<br><span lang="en">We turned walks in five cities into phone wallpapers. You can download them all for free.</span></p>
+<p class="lede">Beş şehrin yürüyüş yolunu telefon duvar kâğıdı yaptık. Hepsini ücretsiz indirebilirsin. <span lang="en">We turned walks in five cities into phone wallpapers. You can download them all for free.</span></p>
 <p style="margin-top:18px">İstediğin duvar kâğıdına dokun. Açılınca basılı tut ve fotoğraflarına kaydet.<br><span lang="en">Tap the wallpaper you want. When it opens, press and hold to save it to your photos.</span></p>
 <section class="dk" id="galata"><h2>Galata</h2><p>Galata Köprüsü’nden Tünel’e çık.<br><span lang="en">Climb from Galata Bridge to Tünel.</span></p><div class="dk-c"><a href="/duvar-kagidi/img/ugrak-galata-koyu.jpg"><img src="/duvar-kagidi/img/k-galata-koyu.webp" alt="Galata yürüyüş yolu, bordo deri üzerinde bej çizgi" width="560" height="1214"><span>Bordo olanı aç<small lang="en">Open the burgundy one</small></span></a><a href="/duvar-kagidi/img/ugrak-galata-acik.jpg"><img src="/duvar-kagidi/img/k-galata-acik.webp" alt="Galata yürüyüş yolu, krem kâğıt üzerinde bordo çizgi" width="560" height="1214"><span>Krem olanı aç<small lang="en">Open the cream one</small></span></a></div></section>
 <section class="dk" id="kapadokya"><h2>Kapadokya</h2><p>Göreme’den Uçhisar’a yürü.<br><span lang="en">Walk from Göreme to Uçhisar.</span></p><div class="dk-c"><a href="/duvar-kagidi/img/ugrak-kapadokya-koyu.jpg"><img src="/duvar-kagidi/img/k-kapadokya-koyu.webp" alt="Kapadokya yürüyüş yolu, bordo deri üzerinde bej çizgi" width="560" height="1214" loading=lazy><span>Bordo olanı aç<small lang="en">Open the burgundy one</small></span></a><a href="/duvar-kagidi/img/ugrak-kapadokya-acik.jpg"><img src="/duvar-kagidi/img/k-kapadokya-acik.webp" alt="Kapadokya yürüyüş yolu, krem kâğıt üzerinde bordo çizgi" width="560" height="1214" loading=lazy><span>Krem olanı aç<small lang="en">Open the cream one</small></span></a></div></section>

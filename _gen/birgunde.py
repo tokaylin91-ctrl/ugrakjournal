@@ -35,6 +35,24 @@ SEHIR = {
    ugs=None, sehir_sayfa=None, harita='pamukkale-bir-gunde-harita.webp', hw=(1400, 1915), kardes=None),
  'mardin': dict(ad=('Mardin', 'Mardin'), tr='/sehirler/mardin/bir-gunde/', en='/en/cities/mardin/one-day/',
    ugs=None, sehir_sayfa=None, harita='mardin-bir-gunde-harita.webp', hw=(1400, 480), kardes=None),
+ 'bursa': dict(ad=('Bursa', 'Bursa'), tr='/sehirler/bursa/bir-gunde/', en='/en/cities/bursa/one-day/',
+   ugs=None, sehir_sayfa=None, harita='bursa-bir-gunde-harita.webp', hw=(1400, 617), kardes=None),
+ 'gaziantep': dict(ad=('Gaziantep', 'Gaziantep'), tr='/sehirler/gaziantep/bir-gunde/', en='/en/cities/gaziantep/one-day/',
+   ugs=None, sehir_sayfa=None, harita='gaziantep-bir-gunde-harita.webp', hw=(1400, 950), kardes=None),
+ 'amasya': dict(ad=('Amasya', 'Amasya'), tr='/sehirler/amasya/bir-gunde/', en='/en/cities/amasya/one-day/',
+   ugs=None, sehir_sayfa=None, harita='amasya-bir-gunde-harita.webp', hw=(1400, 1054), kardes=None),
+ 'bodrum': dict(ad=('Bodrum', 'Bodrum'), tr='/sehirler/bodrum/bir-gunde/', en='/en/cities/bodrum/one-day/',
+   ugs=None, sehir_sayfa=None, harita='bodrum-bir-gunde-harita.webp', hw=(1400, 1107), kardes=None),
+ 'kas': dict(ad=('Kaş', 'Kaş'), tr='/sehirler/kas/bir-gunde/', en='/en/cities/kas/one-day/',
+   ugs=None, sehir_sayfa=None, harita='kas-bir-gunde-harita.webp', hw=(1400, 1241), kardes=None),
+ 'alacati': dict(ad=('Alaçatı', 'Alaçatı'), tr='/sehirler/alacati/bir-gunde/', en='/en/cities/alacati/one-day/',
+   ugs=None, sehir_sayfa=None, harita='alacati-bir-gunde-harita.webp', hw=(1400, 3383), kardes=None),
+ 'prag': dict(ad=('Prag', 'Prague'), tr='/sehirler/prag/bir-gunde/', en='/en/cities/prague/one-day/',
+   ugs=None, sehir_sayfa=None, harita='prag-bir-gunde-harita.webp', hw=(1400, 540), kardes=None),
+ 'tiflis': dict(ad=('Tiflis', 'Tbilisi'), tr='/sehirler/tiflis/bir-gunde/', en='/en/cities/tbilisi/one-day/',
+   ugs=None, sehir_sayfa=None, harita='tiflis-bir-gunde-harita.webp', hw=(1400, 1662), kardes=None),
+ 'edirne': dict(ad=('Edirne', 'Edirne'), tr='/sehirler/edirne/bir-gunde/', en='/en/cities/edirne/one-day/',
+  ugs=None, sehir_sayfa=None, harita='edirne-bir-gunde-harita.webp', hw=(1400, 3239), kardes=None),
  'sinop': dict(ad=('Sinop', 'Sinop'), tr='/sehirler/sinop/bir-gunde/', en='/en/cities/sinop/one-day/',
    ugs='sinop', sehir_sayfa=('/sehirler/sinop/', '/en/cities/sinop/'),
    harita='sinop-bir-gunde-harita-2.webp', hw=(1400, 473), kardes=None),
@@ -111,7 +129,7 @@ def sayfa(sehir, dil):
     B = ayir(md)
     yol = C['en'] if en else C['tr']; esyol = C['tr'] if en else C['en']
     ad = C['ad'][1 if en else 0]
-    harita = C['harita'][1 if en else 0] if isinstance(C['harita'], tuple) else C['harita']
+    harita = '%s-yuruyus%s.webp' % (sehir, '-en' if en and CIZIM[sehir]['en'] else '')
     # ilk deneme linki
     dene = None
     for t, v in B:
@@ -139,8 +157,7 @@ def sayfa(sehir, dil):
                     guncel = satir_ici(s); continue
                 m = re.search(r'\[([^\]→]+)→\s*(\S+)\]', s)
                 if m:
-                    ek = (s[:m.start()] + ' ' + s[m.end():]).strip().strip('·').strip()
-                    ust_dene = bant(m.group(1).strip(), dene_url(m.group(2)), en, ek=ek, anahtar=(sehir, dil))
+                    ust_dene = bant(dene_url(m.group(2)), en, sehir)
                     continue
                 lede.append(satir_ici(s)); continue
             continue
@@ -200,32 +217,12 @@ def slug(s):
     tr = str.maketrans('çğıöşüâîûÇĞİÖŞÜ', 'cgiosuaiuCGIOSU')
     return re.sub(r'[^a-z0-9]+', '-', s.translate(tr).lower()).strip('-')[:40]
 
-BANT = {
- ('galata','tr'): ('Ücretsiz deneme', 'Galata defterini ücretsiz dene', ''),
- ('galata','en'): ('Free trial', 'Try the Galata journal free', ''),
- ('kapadokya','tr'): ('Ücretsiz deneme', 'Kapadokya defterini ücretsiz dene', ''),
- ('kapadokya','en'): ('Free trial', 'Try the Cappadocia journal free', ''),
- ('sultanahmet','tr'): ('Sultanahmet defteri yakında', 'Bu arada Galata defterini ücretsiz dene', None),
- ('sultanahmet','en'): ('Sultanahmet journal coming soon', 'Meanwhile, try the Galata journal free', None),
- ('saraybosna','tr'): ('Saraybosna defteri yakında', 'Bu arada bir Uğrak defterini ücretsiz dene: Galata, İstanbul', None),
- ('saraybosna','en'): ('Sarajevo journal coming soon', 'Meanwhile, try an Uğrak journal free: Galata, Istanbul', None),
- ('sinop','tr'): ('Ücretsiz deneme', 'Sinop defterini ücretsiz dene', ''),
- ('sinop','en'): ('Free trial', 'Try the Sinop journal free', ''),
-}
-def bant(metin, url, en, ek='', anahtar=None):
-    if anahtar in BANT:
-        u, g, e = BANT[anahtar]
-        return ('<a class="dene-bant" href="%s"><span><span class="db-u">%s</span>%s</span><span aria-hidden="true" class="db-o">→</span></a>'
-                % (esc(url), esc(u), esc(g)))
-    return bant_eski(metin, url, en, ek)
-def bant_eski(metin, url, en, ek=''):
-    ust = 'Ücretsiz deneme' if not en else 'Free trial'
-    m = re.match(r'^(Ücretsiz dene|Try it free)\s*:\s*(.*)$', metin)
-    govde = m.group(2) if m else metin
-    s = ('<a class="dene-bant" href="%s"><span><span class="db-u">%s</span>%s</span><span aria-hidden="true" class="db-o">→</span></a>'
-         % (esc(url), ust, esc(govde)))
-    if ek: s += '<p class="yakinda">%s</p>' % satir_ici(ek)
-    return s
+def bant(url, en, sehir):
+    """Tek düğme: defteri çıkan şehirde kendi denemesi, ötekilerde Galata denemesi."""
+    C = SEHIR[sehir]; ad = C['ad'][1 if en else 0]
+    if C['ugs']: g, ek = ('Try the %s journal free' if en else '%s defterini ücretsiz dene') % ad, ''
+    else: g, ek = ('Try the Galata journal free' if en else 'Galata defterini ücretsiz dene'), ('%s journal coming soon' if en else '%s defteri yakında') % ad
+    return ('<p class="yakinda">%s</p>' % esc(ek) if ek else '') + '<a class="dene-bant" href="%s">%s</a>' % (esc(url), esc(g))
 
 def cta_satiri(s, dene, C, en):
     parcalar = []
@@ -247,50 +244,56 @@ def harita_fig(img, hw, ad, en, sehir, not_=''):
     if sehir == 'kapadokya':
         alt = 'Göreme ve Uçhisar arasındaki gezi planı haritası, numaralı duraklarla' if not en else 'Map of the Göreme–Uçhisar day plan with numbered stops'
     if sehir == 'sinop':
-        alt = 'Sinop merkezi haritası, 9 numaralı durakla; Hamsilos ve İnceburun batıda' if not en else 'Map of central Sinop with 9 numbered stops; Hamsilos and İnceburun lie to the west'
+        alt = 'Sinop merkezi haritası, 9 numaralı durakla' if not en else 'Map of central Sinop with 9 numbered stops'
     if sehir == 'amasra':
         alt = 'Amasra merkezi haritası, 9 numaralı durakla; Kuşkayası ve Bakacak merkezin dışında' if not en else 'Map of central Amasra with 9 numbered stops; Kuşkayası and Bakacak lie outside the centre'
     if sehir == 'safranbolu':
         alt = 'Safranbolu Çarşı haritası, 9 numaralı durakla; İncekaya Su Kemeri kuzeyde' if not en else 'Map of the Safranbolu Çarşı with 9 numbered stops; the İncekaya Aqueduct lies to the north'
     atif = '© OpenStreetMap katkıda bulunanlar (ODbL)' if not en else '© OpenStreetMap contributors (ODbL)'
-    if sehir == 'kapadokya':
-        atif = ('geoBoundaries (CC BY 4.0) · ' if True else '') + atif
     if not_:
         atif = satir_ici(not_.rstrip('.'))
-    return ('<figure class="rota-harita"><img src="/sehirler/img/%s" alt="%s" width="%d" height="%d" loading="lazy">'
+    ek = disarida(sehir, en)
+    if ek: atif = ek + ' · ' + atif
+    hw = CIZIM[sehir]['hw']
+    return ('<figure class="rota-harita%s"><img src="/sehirler/img/%s" alt="%s" width="%d" height="%d" loading="lazy">'
             '<figcaption>%s · <a href="#%s">%s</a></figcaption></figure>'
-            % (img, esc(alt), hw[0], hw[1], atif, 'duraklar' if not en else 'stops', 'Duraklara geç' if not en else 'Jump to the stops'))
+            % (' uzun' if hw[1] > 1.1 * hw[0] else '', img, esc(alt), hw[0], hw[1], atif, 'duraklar' if not en else 'stops', 'Duraklara geç' if not en else 'Jump to the stops'))
 
-CSS = '''<style>
-.bg-ust{max-width:760px}
-.bg-ust h1{margin-top:10px}
-.bg-alt{font:italic 400 clamp(19px,2vw,23px)/1.4 var(--serif);color:var(--deri);margin:10px 0 0}
-.dene-bant{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--deri);color:var(--krem);border-radius:14px;padding:14px 18px;margin:20px 0 6px;text-decoration:none;font:600 16px/1.35 var(--sans)}
-.dene-bant .db-u{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#E9C27A}
-.dene-bant .db-o{font-size:22px}
-.yakinda{font-size:14.5px;color:var(--mut);margin:4px 0 0}
-.bg{max-width:760px}
-.bg h2{margin-top:46px}
-.kb{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:0;background:var(--kagit);border:1px solid var(--cizgi);border-radius:18px;padding:6px 20px;margin:0}
-.kb dt{font:600 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--kiremit);padding:13px 12px 13px 0;border-top:1px solid var(--cizgi)}
-.kb dd{margin:0;padding:11px 0;border-top:1px solid var(--cizgi);font-size:15.5px;line-height:1.5}
-.kb dt:first-of-type,.kb dd:first-of-type{border-top:0}
-@media(max-width:620px){.kb{grid-template-columns:1fr}.kb dd{border-top:0;padding-top:0}}
-.rota-harita{margin:26px 0 0;background:var(--kagit);border:1px solid var(--cizgi);border-radius:20px;overflow:hidden}
-.rota-harita img{width:100%;height:auto;display:block}
-.rota-harita figcaption{font-size:13px;color:var(--mut);padding:8px 14px}
-.durak{padding:18px 0;border-top:1px solid var(--cizgi);scroll-margin-top:90px}
-.durak:first-of-type{border-top:0}
-.durak h3{display:flex;align-items:center;gap:12px;margin:0 0 6px;font:500 22px/1.3 var(--serif);color:var(--grav)}
-.durak .no{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--kiremit);color:var(--krem);font:700 15px/1 var(--sans)}
-.durak p{margin:0;font-size:16.5px}
-.durak .sonraki{margin-top:8px;font-size:14px;color:var(--mut)}
-.bg .kaynaklar{font-size:15px;padding-left:18px}
-.bg .quick{margin-top:18px}
-.bg .faq{margin-top:4px}
-.kardes{margin-top:46px;padding:20px 22px;background:var(--kagit);border:1px solid var(--cizgi);border-radius:18px}
-.kardes a{font:500 20px/1.3 var(--serif);color:var(--deri)}
-</style>'''
+# Görünüş: sehirler/bir-gunde.css (Uğrak tasarım dili, Aylin onayı 27 Ara 2026). Harita, iz ve gravür: birgunde_harita.py
+CSS = '<link rel="stylesheet" href="/sehirler/bir-gunde.css?v=3">'
+CIZIM = json.load(open(os.path.join(KOK, '_gen', 'birgunde-cizim.json')))
+ROTA = json.load(open(os.path.join(KOK, '_gen', 'birgunde-rota.json')))
+GRAVUR = {'sinop': ('Sinop Kalesi burcu', 'A tower of Sinop Fortress'), 'amasra': ('Kemere Köprüsü', 'Kemere Bridge'), 'galata': ('Sokağın ucunda Galata Kulesi', 'Galata Tower at the end of a street'),
+ 'kapadokya': ('Uçhisar Kalesi', 'Uçhisar Castle'), 'safranbolu': ('Safranbolu evleri', 'Safranbolu houses'), 'sultanahmet': ('Ayasofya', 'Hagia Sophia'), 'saraybosna': ('Başçarşı\'daki Sebil', 'The Sebilj in Baščaršija'),
+ 'efes': ('Celsus Kütüphanesi', 'The Library of Celsus'), 'antalya': ('Yivli Minare', 'Yivli Minaret'), 'pamukkale': ('Pamukkale travertenleri', 'The Pamukkale travertines'), 'mardin': ('Ulu Cami ve Mardin damları', 'The Great Mosque and the roofs of Mardin'),
+ 'bursa': ('Yeşil Türbe', 'The Green Tomb'), 'gaziantep': ('Gaziantep Kalesi', 'Gaziantep Castle'), 'edirne': ('Selimiye Camii', 'Selimiye Mosque'), 'amasya': ('Yalıboyu evleri', 'The riverside houses of Amasya'),
+ 'bodrum': ('Bodrum Kalesi', 'Bodrum Castle'), 'kas': ('Uzun Çarşı\'daki Kral Mezarı', 'The King\'s Tomb on Uzun Çarşı'), 'alacati': ('Alaçatı yel değirmenleri', 'The windmills of Alaçatı'), 'prag': ('Karl Köprüsü ve Prag Kalesi', 'Charles Bridge and Prague Castle'),
+ 'tiflis': ('Metekhi Kilisesi', 'Metekhi Church')}
+
+def iz_svg(sehir, ad, en):
+    w, h, d, x, y = CIZIM[sehir]['iz']
+    return ('<svg class="iz%s" viewBox="0 0 %d %d" role="img" aria-label="%s"><path d="%s"/><path class="bas" d="M%d %dh.1"/></svg>'
+            % (' genis' if w > 1.25 * h else '', w, h, esc('%s walking trace' % ad if en else '%s yürüyüş izi' % ad), d, x, y))
+
+def gravur_img(sehir, en):
+    from PIL import Image
+    w, h = Image.open(os.path.join(KOK, 'sehirler', 'img', sehir + '-gravur.webp')).size
+    return '<img class="grv" src="/sehirler/img/%s-gravur.webp" alt="%s" width="%d" height="%d">' % (sehir, esc(GRAVUR[sehir][1] + ', engraving' if en else GRAVUR[sehir][0] + ', gravür'), w, h)
+
+def disarida(sehir, en):                      # haritaya girmeyen duraklar
+    n = [i + 1 for i, d in enumerate(ROTA[sehir]['durak']) if not d]
+    if not n: return ''
+    if len(n) == 1: return ('Stop %d is outside the map' if en else '%d. durak haritanın dışında') % n[0]
+    if len(n) > 2: return ('Stops %d–%d are outside the map' if en else '%d–%d. duraklar haritanın dışında') % (n[0], n[-1])
+    return ('Stops %d and %d are outside the map' if en else '%d. ve %d. duraklar haritanın dışında') % tuple(n)
+
+def kivir(h):                                 # düz tırnak -> kıvrık tırnak (yalnız görünen metinde)
+    def f(m):
+        t = m.group(0)
+        if t.startswith('<'): return t
+        t = t.replace('&#x27;', '’').replace("'", '’')
+        t = re.sub(r'(^|[\s(\[—–])&quot;', r'\1“', t); return t.replace('&quot;', '”')
+    return re.sub(r'<script.*?</script>|<[^>]+>|[^<]+', f, h, flags=re.S)
 
 def kabuk(dil):
     yol = 'en/cities/cappadocia/index.html' if dil == 'en' else 'sehirler/kapadokya/index.html'
@@ -342,10 +345,7 @@ def yaz(sehir, dil):
             '<link rel="canonical" href="%s"><link rel="alternate" hreflang="tr" href="%s"><link rel="alternate" hreflang="en" href="%s"><link rel="alternate" hreflang="x-default" href="%s">\n'
             '<meta property="og:type" content="article"><meta property="og:url" content="%s"><meta property="og:title" content="%s">\n'
             '<meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:locale" content="%s">\n'
-            '<meta name="theme-color" content="#5E2318">\n<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
-            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">\n'
+            '<meta name="theme-color" content="#702F36">\n<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
             '<link rel="stylesheet" href="/site.css?v=7">\n%s\n%s\n</head>'
             % (dil, esc(P['title']), esc(P['desc']), url, trurl, enurl, trurl, url, esc(P['title']), esc(P['desc']), og,
                'en_GB' if en else 'tr_TR', CSS, jsonld(P, sehir, dil)))
@@ -367,13 +367,14 @@ def yaz(sehir, dil):
         sehir_l = '<div class="kardes"><span class="eyebrow">%s</span><a href="%s">%s →</a></div>' % (
             'Daha fazlası' if not en else 'More', C['sehir_sayfa'][1 if en else 0],
             ('%s gezi rehberi' % P['ad']) if not en else ('%s travel guide' % P['ad']))
-    main = ('<main><div class="wrap">\n<p class="crumb">%s</p>\n<div class="bg-ust"><span class="eyebrow">%s</span><h1>%s</h1>'
-            '<p class="bg-alt">%s</p>%s%s<p class="updated">%s</p></div>\n<div class="bg">\n%s\n%s%s\n</div></div></main>'
-            % (crumb, 'Gezi planı · 1 günde' if not en else 'Day plan · one day', satir_ici(P['h1']), satir_ici(P['alt']),
+    main = ('<main><div class="wrap">\n<p class="crumb">%s</p>\n<div class="bg-ust"><h1>%s</h1>%s'
+            '<p class="bg-alt">%s</p>%s%s%s<p class="updated">%s</p></div>\n<div class="bg">\n%s\n%s%s\n</div></div></main>'
+            % (crumb, satir_ici(P['h1']), iz_svg(sehir, P['ad'], en), satir_ici(P['alt']), gravur_img(sehir, en),
                P['ust_dene'], ''.join('<p class="lede">%s</p>' % l for l in P['lede']), P['guncel'],
                '\n'.join(P['govde']), kardes, sehir_l))
     scripts = '\n<script src="/appstore.js?v=1" defer></script>\n<script src="/k.js?v=3" defer></script>\n</body>\n</html>\n'
-    out = head + ust + main + '\n' + footer + scripts
+    ust = ust.replace("/logo-kiremit.png", "/logo-bordo.png")                         # ekran bordosu (1.0 uygulamasıyla aynı)
+    out = head + kivir(ust + main + '\n' + footer) + scripts
     hedef = os.path.join(KOK, P['yol'].strip('/'), 'index.html')
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
     open(hedef, 'w', encoding='utf-8').write(out)
